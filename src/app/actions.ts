@@ -29,19 +29,19 @@ export async function submitContactForm(
         return { success: false, message: "Nombre y email son obligatorios." };
     }
 
-    const apiUrl = process.env.SISTEMA_ZONA_API_URL;
-    const apiKey = process.env.CONTACT_API_KEY;
+    const apiUrl = process.env.ZONA_PROS_API_URL;
+    const apiKey = process.env.ZONA_LANDING_KEY;
     if (!apiUrl || !apiKey) {
-        console.error("Falta SISTEMA_ZONA_API_URL o CONTACT_API_KEY en el entorno");
+        console.error("Falta ZONA_PROS_API_URL o ZONA_LANDING_KEY en el entorno");
         return { success: false, message: "Hubo un error al enviar el mensaje. Reintente luego." };
     }
 
     try {
-        const res = await fetch(`${apiUrl}/api/v1/public/contact/`, {
+        const res = await fetch(`${apiUrl.replace(/\/$/, "")}/api/v1/inbound/landing`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "X-Contact-Api-Key": apiKey,
+                "X-Zona-Landing-Key": apiKey,
             },
             body: JSON.stringify({ name, email, company, message }),
         });
@@ -52,11 +52,10 @@ export async function submitContactForm(
         if (res.status === 429) {
             return { success: false, message: "Estamos recibiendo muchas consultas ahora mismo. Probá de nuevo en unos minutos." };
         }
-        if (res.status === 400) {
-            const detail = await res.json().catch(() => null);
-            return { success: false, message: detail?.email?.[0] || "Revisá los datos ingresados." };
+        if (res.status === 400 || res.status === 422) {
+            return { success: false, message: "Revisá el correo y el largo de los datos ingresados." };
         }
-        console.error("Contact backend error:", res.status, await res.text().catch(() => ""));
+        console.error("Contact backend error:", res.status);
         return { success: false, message: "Hubo un error al enviar el mensaje. Reintente luego." };
     } catch (e) {
         console.error("Submit Error:", e);
