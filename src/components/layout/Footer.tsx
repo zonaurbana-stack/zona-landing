@@ -1,11 +1,18 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+
+const FOOTER_LINKS = [
+    { label: "Inicio", href: "/" },
+    { label: "Formatos", href: "/formatos" },
+    { label: "Nuestra Red", href: "/#portfolio" },
+    { label: "Ofrece tu espacio", href: "/#ofrece" },
+    { label: "Mapa de Cobertura", href: "/#mapa" },
+    { label: "Contacto", href: "/#contacto" },
+];
 
 export function Footer() {
     return (
-        <footer className="bg-surface-sunken border-t border-white/5 pt-20 pb-10 overflow-hidden">
+        <footer className="bg-surface-sunken border-t border-white/10 pt-20 pb-10 overflow-hidden">
             <div className="container px-6 md:px-12 xl:px-24 mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
                     
@@ -30,7 +37,7 @@ export function Footer() {
                                 />
                             </div>
                         </div>
-                        <p className="text-neutral-500 text-sm leading-relaxed max-w-xs">
+                        <p className="text-neutral-400 text-sm leading-relaxed max-w-xs">
                             Expertos en comunicación visual y publicidad exterior. Transformamos marcas en hitos urbanos.
                         </p>
                     </div>
@@ -38,12 +45,15 @@ export function Footer() {
                     {/* Quick Links */}
                     <div className="space-y-6">
                         <h4 className="text-xs font-black uppercase tracking-[0.3em] text-white/40">Secciones</h4>
-                        <ul className="space-y-4">
-                            {["Nuestra Red", "Ofrece tu espacio", "Mapa de Cobertura", "Contacto"].map((link) => (
-                                <li key={link}>
-                                    <a href={`#${link.toLowerCase().replace(/ /g, "-")}`} className="text-sm text-neutral-400 hover:text-brand-blue transition-colors">
-                                        {link}
-                                    </a>
+                        <ul className="space-y-3.5">
+                            {FOOTER_LINKS.map((link) => (
+                                <li key={link.label}>
+                                    <Link
+                                        href={link.href}
+                                        className="text-sm text-neutral-400 hover:text-brand-blue transition-colors inline-flex items-center gap-1.5"
+                                    >
+                                        {link.label}
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -51,14 +61,10 @@ export function Footer() {
 
                     {/* Contact Info */}
                     <div className="space-y-6">
-                        <h4 className="text-xs font-black uppercase tracking-[0.3em] text-white/40">Contacto</h4>
+                        <h4 className="text-xs font-black uppercase tracking-[0.3em] text-white/40">Ubicación</h4>
                         <div className="space-y-4">
-                            <a href="mailto:zonaurbanapublicidad@gmail.com" className="block group">
-                                <p className="text-[10px] text-neutral-600 uppercase font-black mb-1">Email General</p>
-                                <p className="text-sm text-neutral-300 group-hover:text-brand-blue transition-colors font-medium">zonaurbanapublicidad@gmail.com</p>
-                            </a>
-                            <div className="pt-2">
-                                <p className="text-[10px] text-neutral-600 uppercase font-black mb-1">Ubicación</p>
+                            <div>
+                                <p className="text-[10px] text-neutral-500 uppercase font-black mb-1">Dirección</p>
                                 <a 
                                     href="https://maps.google.com/?q=Trieste+110,+Union+Ferroviaria,+Buenos+Aires"
                                     target="_blank"
@@ -73,6 +79,14 @@ export function Footer() {
                                     </p>
                                 </a>
                             </div>
+                            <div className="pt-2">
+                                <Link
+                                    href="/#contacto"
+                                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-neutral-300 hover:text-brand-blue transition-colors"
+                                >
+                                    <span>Ir al formulario de contacto →</span>
+                                </Link>
+                            </div>
                         </div>
                     </div>
 
@@ -80,19 +94,19 @@ export function Footer() {
                     <div className="space-y-6">
                         <h4 className="text-xs font-black uppercase tracking-[0.3em] text-white/40">Redes Sociales</h4>
                         <div className="flex items-center gap-4">
-                            <SocialLink href="https://www.instagram.com/zonaurbana.producciones" icon="instagram" />
-                            <SocialLink href="https://www.tiktok.com/@zona.urbana676?_r=1&_t=ZS-96KIvI6wPL6" icon="tiktok" />
+                            <SocialLink href="https://www.instagram.com/zonaurbana.producciones" icon="instagram" label="Instagram de Zona Urbana" />
+                            <SocialLink href="https://www.tiktok.com/@zona.urbana676?_r=1&_t=ZS-96KIvI6wPL6" icon="tiktok" label="TikTok de Zona Urbana" />
                         </div>
-                        <div className="pt-4 p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                        <div className="pt-4 p-4 rounded-xl bg-white/[0.02] border border-white/10">
                             <p className="text-[10px] text-brand-blue font-black uppercase tracking-widest mb-1 italic">Seguinos</p>
-                            <p className="text-neutral-500 text-xs">Enterate de nuestras últimas instalaciones en tiempo real.</p>
+                            <p className="text-neutral-400 text-xs">Enterate de nuestras últimas instalaciones en tiempo real.</p>
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom Footer */}
                 <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <p className="text-[10px] uppercase font-bold tracking-widest text-neutral-600">
+                    <p className="text-[10px] uppercase font-bold tracking-widest text-neutral-500">
                         © {new Date().getFullYear()} ZONA URBANA PUBLICIDAD. TODOS LOS DERECHOS RESERVADOS.
                     </p>
                     <a
@@ -108,7 +122,7 @@ export function Footer() {
     );
 }
 
-function SocialLink({ href, icon }: { href: string; icon: "instagram" | "tiktok" | "facebook" }) {
+function SocialLink({ href, icon, label }: { href: string; icon: "instagram" | "tiktok" | "facebook"; label: string }) {
     const icons = {
         instagram: (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -130,14 +144,14 @@ function SocialLink({ href, icon }: { href: string; icon: "instagram" | "tiktok"
     };
 
     return (
-        <motion.a
+        <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ y: -4 }}
-            className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-neutral-400 hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-all duration-300"
+            aria-label={label}
+            className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 text-neutral-400 hover:-translate-y-1 hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-[transform,background-color,color,border-color] duration-300"
         >
             {icons[icon]}
-        </motion.a>
+        </a>
     );
 }

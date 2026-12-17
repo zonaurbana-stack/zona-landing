@@ -11,11 +11,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, variant = "primary", size = "md", isLoading, children, ...props }, ref) => {
         const variants = {
-            primary: "bg-brand-blue text-white hover:bg-brand-blue/90 shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_25px_rgba(37,99,235,0.5)] border-transparent",
+            primary: "bg-brand-blue text-white hover:bg-brand-blue/90 shadow-[0_0_20px_rgba(var(--brand-blue-rgb),0.35)] hover:shadow-[0_0_28px_rgba(var(--brand-blue-rgb),0.55)] border-transparent",
             secondary: "bg-white text-brand-dark hover:bg-gray-200 border-transparent",
             outline: "bg-transparent border border-white/20 text-white hover:bg-white/10 hover:border-white/40",
             ghost: "bg-transparent text-white hover:bg-white/10 border-transparent",
-            accent: "bg-brand-orange text-white hover:bg-brand-orange/90 shadow-[0_0_15px_rgba(249,115,22,0.3)] hover:shadow-[0_0_25px_rgba(249,115,22,0.5)] border-transparent",
+            accent: "bg-brand-blue text-white hover:bg-brand-blue/90 shadow-[0_0_20px_rgba(var(--brand-blue-rgb),0.35)] hover:shadow-[0_0_28px_rgba(var(--brand-blue-rgb),0.55)] border-transparent",
         };
 
         const sizes = {

@@ -2,6 +2,43 @@
 
 import React, { useEffect, useRef } from "react";
 
+class Particle {
+    x: number;
+    y: number;
+    size: number;
+    speedX: number;
+    speedY: number;
+    color: string;
+
+    constructor(width: number, height: number) {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.2;
+        this.speedY = (Math.random() - 0.5) * 0.2;
+
+        const colors = ["rgba(220, 38, 38, 0.45)", "rgba(255, 255, 255, 0.5)", "rgba(255, 255, 255, 0.2)"];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    update(width: number, height: number) {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x > width) this.x = 0;
+        else if (this.x < 0) this.x = width;
+        if (this.y > height) this.y = 0;
+        else if (this.y < 0) this.y = height;
+    }
+
+    draw(ctx: CanvasRenderingContext2D) {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
 export const ParticleBackground = () => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -15,67 +52,26 @@ export const ParticleBackground = () => {
         let animationFrameId: number;
         let particles: Particle[] = [];
 
+        const initParticles = () => {
+            particles = [];
+            const particleCount = Math.min(window.innerWidth / 10, 100);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle(canvas.width, canvas.height));
+            }
+        };
+
         const resizeCanvas = () => {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
             initParticles();
         };
 
-        class Particle {
-            x: number;
-            y: number;
-            size: number;
-            speedX: number;
-            speedY: number;
-            color: string;
-
-            constructor() {
-                this.x = Math.random() * canvas!.width;
-                this.y = Math.random() * canvas!.height;
-                this.size = Math.random() * 2 + 0.5; // Small stars
-                this.speedX = (Math.random() - 0.5) * 0.2; // Slow movement
-                this.speedY = (Math.random() - 0.5) * 0.2;
-
-                // Blueish/White theme
-                const colors = ["rgba(37, 99, 235, 0.5)", "rgba(255, 255, 255, 0.5)", "rgba(255, 255, 255, 0.2)"];
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-            }
-
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-
-                // Wrap around screen
-                if (this.x > canvas!.width) this.x = 0;
-                else if (this.x < 0) this.x = canvas!.width;
-                if (this.y > canvas!.height) this.y = 0;
-                else if (this.y < 0) this.y = canvas!.height;
-            }
-
-            draw() {
-                if (!ctx) return;
-                ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        const initParticles = () => {
-            particles = [];
-            const particleCount = Math.min(window.innerWidth / 10, 100); // Responsive count
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        };
-
         const animate = () => {
-            if (!ctx || !canvas) return;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
+                particles[i].update(canvas.width, canvas.height);
+                particles[i].draw(ctx);
             }
 
             animationFrameId = requestAnimationFrame(animate);

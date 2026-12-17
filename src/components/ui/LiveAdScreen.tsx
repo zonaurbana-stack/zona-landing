@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { AdSpot, LiveAdSpot } from "@/components/ui/LiveAdSpot";
 
 const SPOT_DURATION = 5; // segundos por spot
@@ -21,6 +21,9 @@ interface LiveAdScreenProps {
 
 export function LiveAdScreen({ activeFormats, href, showPole = true }: LiveAdScreenProps) {
     const reduceMotion = useReducedMotion();
+    const containerRef = useRef<HTMLAnchorElement>(null);
+    // IntersectionObserver devuelve false si está fuera de viewport o si un padre tiene display:none
+    const isVisible = useInView(containerRef, { amount: 0.1 });
     const [index, setIndex] = useState(0);
 
     const spots = useMemo<AdSpot[]>(() => {
@@ -36,29 +39,29 @@ export function LiveAdScreen({ activeFormats, href, showPole = true }: LiveAdScr
     }, [activeFormats]);
 
     useEffect(() => {
+        if (!isVisible) return;
         const timer = setInterval(() => setIndex((i) => (i + 1) % spots.length), SPOT_DURATION * 1000);
         return () => clearInterval(timer);
-    }, [spots.length]);
+    }, [isVisible, spots.length]);
 
     const spot = spots[index % spots.length];
 
     return (
         <motion.a
+            ref={containerRef}
             href={href}
             aria-label="Este espacio puede ser tuyo — consultá disponibilidad"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4 }}
+            transition={{ duration: 0.85, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={reduceMotion ? undefined : { y: -4 }}
             className="group relative block"
         >
             {/* Halo sobre el fondo */}
-            <motion.div
+            <div
                 aria-hidden
-                className="absolute -inset-8 rounded-[3rem] blur-3xl pointer-events-none"
-                animate={{ backgroundColor: GLOW[spot.kind] }}
-                transition={{ duration: 1.2 }}
-                style={{ opacity: 0.6 }}
+                className="absolute -inset-8 rounded-[3rem] blur-3xl pointer-events-none transition-colors duration-1000 transform-gpu"
+                style={{ backgroundColor: GLOW[spot.kind], opacity: 0.55 }}
             />
 
             {/* Pantalla */}
@@ -67,27 +70,27 @@ export function LiveAdScreen({ activeFormats, href, showPole = true }: LiveAdScr
                     <AnimatePresence initial={false}>
                         <motion.div
                             key={index}
-                            className="absolute inset-0"
-                            initial={{ opacity: 0, scale: 1.04, filter: "blur(6px)" }}
-                            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                            className="absolute inset-0 will-change-transform"
+                            initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.04 }}
+                            animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0 }}
-                            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                         >
                             <LiveAdSpot spot={spot} duration={SPOT_DURATION} />
                         </motion.div>
                     </AnimatePresence>
 
-                    {/* Progreso por spot, estilo stories */}
+                    {/* Progreso por spot, estilo stories (GPU scaleX en vez de width) */}
                     <div className="absolute top-[4cqw] left-[5cqw] right-[5cqw] flex gap-[1.2cqw] z-10">
                         {spots.map((_, i) => (
                             <div key={i} className="h-[0.7cqw] min-h-[2px] flex-1 rounded-full bg-white/25 overflow-hidden">
                                 {i < index && <div className="h-full w-full bg-white" />}
-                                {i === index && (
+                                {i === index && isVisible && (
                                     <motion.div
-                                        key={index}
-                                        className="h-full bg-white"
-                                        initial={{ width: "0%" }}
-                                        animate={{ width: "100%" }}
+                                        key={`${index}-${isVisible}`}
+                                        className="h-full w-full bg-white origin-left will-change-transform"
+                                        initial={{ scaleX: 0 }}
+                                        animate={{ scaleX: 1 }}
                                         transition={{ duration: SPOT_DURATION, ease: "linear" }}
                                     />
                                 )}
@@ -96,19 +99,21 @@ export function LiveAdScreen({ activeFormats, href, showPole = true }: LiveAdScr
                     </div>
 
                     {/* Indicador en vivo */}
-                    <div className="absolute top-[8cqw] right-[5cqw] z-10 flex items-center gap-[1.5cqw] rounded-full bg-black/40 backdrop-blur-sm px-[2.5cqw] py-[1cqw]">
+                    <div className="absolute top-[8cqw] right-[5cqw] z-10 flex items-center gap-[1.5cqw] rounded-full bg-black/45 backdrop-blur-sm px-[2.5cqw] py-[1cqw]">
                         <span className="relative flex h-[1.8cqw] w-[1.8cqw]">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75" />
+                            {isVisible && !reduceMotion && (
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75" />
+                            )}
                             <span className="relative inline-flex h-full w-full rounded-full bg-brand-blue" />
                         </span>
                         <span className="text-[2.8cqw] font-semibold uppercase tracking-[0.2em] text-white/90">En vivo</span>
                     </div>
 
                     {/* Reflejo del vidrio */}
-                    {!reduceMotion && (
+                    {isVisible && !reduceMotion && (
                         <motion.div
                             aria-hidden
-                            className="absolute inset-y-0 -left-1/2 w-1/2 z-20 pointer-events-none bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-[-20deg]"
+                            className="absolute inset-y-0 -left-1/2 w-1/2 z-20 pointer-events-none bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-[-20deg] will-change-transform"
                             animate={{ x: ["0%", "400%"] }}
                             transition={{ duration: 1.6, ease: "easeInOut", repeat: Infinity, repeatDelay: 7 }}
                         />

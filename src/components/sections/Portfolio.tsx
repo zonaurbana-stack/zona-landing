@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { WorksModal, worksImages } from "@/components/ui/WorksModal";
 import { TrustedBrands } from "@/components/ui/TrustedBrands";
 import { ArrowUpRight, Eye, Sparkles, MapPin, TrendingUp, ChevronLeft, ChevronRight } from "lucide-react";
@@ -67,31 +67,38 @@ const services = [
 
 function ServiceCard({
     service,
-    index,
     onOpenModal
 }: {
     service: typeof services[0];
-    index: number;
     onOpenModal: () => void;
 }) {
+    const reduceMotion = useReducedMotion();
     const cardRef = useRef<HTMLDivElement>(null);
+    const rectRef = useRef<DOMRect | null>(null);
 
-    // Smooth tilt effect
+    // Smooth tilt effect (cachea rect en mouseenter para evitar reflows en mousemove)
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
-    const smoothMouseX = useSpring(mouseX, { stiffness: 150, damping: 20 });
-    const smoothMouseY = useSpring(mouseY, { stiffness: 150, damping: 20 });
-    const rotateX = useTransform(smoothMouseY, [-200, 200], [4, -4]);
-    const rotateY = useTransform(smoothMouseX, [-200, 200], [-4, 4]);
+    const smoothMouseX = useSpring(mouseX, { stiffness: 150, damping: 22 });
+    const smoothMouseY = useSpring(mouseY, { stiffness: 150, damping: 22 });
+    const rotateX = useTransform(smoothMouseY, [-200, 200], [3.5, -3.5]);
+    const rotateY = useTransform(smoothMouseX, [-200, 200], [-3.5, 3.5]);
+
+    const handleMouseEnter = () => {
+        if (reduceMotion || !cardRef.current) return;
+        rectRef.current = cardRef.current.getBoundingClientRect();
+    };
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!cardRef.current) return;
-        const rect = cardRef.current.getBoundingClientRect();
+        if (reduceMotion) return;
+        const rect = rectRef.current ?? cardRef.current?.getBoundingClientRect();
+        if (!rect) return;
         mouseX.set(e.clientX - rect.left - rect.width / 2);
         mouseY.set(e.clientY - rect.top - rect.height / 2);
     };
 
     const handleMouseLeave = () => {
+        rectRef.current = null;
         mouseX.set(0);
         mouseY.set(0);
     };
@@ -101,27 +108,42 @@ function ServiceCard({
     return (
         <div
             ref={cardRef}
+            onMouseEnter={handleMouseEnter}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="group relative w-[88vw] sm:w-[80vw] lg:w-[75vw] max-w-[1050px] shrink-0 snap-center rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.04] via-surface-raised/90 to-surface/95 p-3 sm:p-5 md:p-6 shadow-2xl backdrop-blur-xl transition-all duration-500 hover:border-white/20"
+            className="group relative w-[88vw] sm:w-[80vw] lg:w-[75vw] max-w-[1050px] shrink-0 snap-center rounded-3xl border border-white/10 bg-gradient-to-b from-surface-raised/95 via-surface-raised/90 to-surface p-3 sm:p-5 md:p-6 shadow-2xl transition-[border-color,box-shadow] duration-500 hover:border-white/20"
         >
+            {/* Línea luminosa superior con acento de la unidad */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 top-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                style={{
+                    background: `linear-gradient(90deg, transparent, ${service.accentColor}, transparent)`
+                }}
+            />
+
             {/* Ambient Background Aura */}
             <div
-                className="absolute -inset-0.5 rounded-3xl opacity-0 group-hover:opacity-20 blur-2xl transition-opacity duration-700 pointer-events-none -z-10"
+                aria-hidden="true"
+                className="absolute -inset-0.5 rounded-3xl opacity-0 group-hover:opacity-15 blur-2xl transition-opacity duration-500 pointer-events-none -z-10 transform-gpu"
                 style={{ backgroundColor: service.accentColor }}
             />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
                 {/* Image Column */}
                 <motion.div
-                    style={{ perspective: 1000, rotateX, rotateY }}
+                    style={reduceMotion ? undefined : { transformPerspective: 1000, rotateX, rotateY }}
                     onClick={onOpenModal}
-                    className="lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] rounded-2xl overflow-hidden cursor-pointer group/img select-none"
+                    className="lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] lg:min-h-[440px] rounded-2xl overflow-hidden cursor-pointer group/img select-none will-change-transform"
                 >
                     {/* Background Image */}
-                    <div
-                        className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-out group-hover/img:scale-105 group-hover:scale-105"
-                        style={{ backgroundImage: `url(${service.image})` }}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={service.image}
+                        alt={service.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-105 group-hover:scale-105"
                     />
 
                     {/* Gradient overlays */}
@@ -270,6 +292,15 @@ export function Portfolio() {
     const [activeModal, setActiveModal] = useState<typeof services[0] | null>(null);
     const [currentIndex, setCurrentIndex] = useState(0);
     const trackRef = useRef<HTMLDivElement>(null);
+    const scrollRafRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (scrollRafRef.current !== null) {
+                cancelAnimationFrame(scrollRafRef.current);
+            }
+        };
+    }, []);
 
     const scrollToIndex = (index: number) => {
         if (!trackRef.current) return;
@@ -298,56 +329,60 @@ export function Portfolio() {
         scrollToIndex(nextIdx);
     };
 
-    // Detect active card on manual scroll
+    // Detect active card on manual scroll (throttled con rAF)
     const handleScroll = () => {
-        if (!trackRef.current) return;
-        const container = trackRef.current;
-        const centerPos = container.scrollLeft + container.offsetWidth / 2;
-        const cards = Array.from(container.children) as HTMLElement[];
+        if (scrollRafRef.current !== null) return;
+        scrollRafRef.current = requestAnimationFrame(() => {
+            scrollRafRef.current = null;
+            if (!trackRef.current) return;
+            const container = trackRef.current;
+            const centerPos = container.scrollLeft + container.offsetWidth / 2;
+            const cards = Array.from(container.children) as HTMLElement[];
 
-        let closestIndex = 0;
-        let minDistance = Infinity;
+            let closestIndex = 0;
+            let minDistance = Infinity;
 
-        cards.forEach((card, idx) => {
-            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-            const distance = Math.abs(centerPos - cardCenter);
-            if (distance < minDistance) {
-                minDistance = distance;
-                closestIndex = idx;
-            }
+            cards.forEach((card, idx) => {
+                const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                const distance = Math.abs(centerPos - cardCenter);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = idx;
+                }
+            });
+
+            setCurrentIndex((prev) => (prev !== closestIndex ? closestIndex : prev));
         });
-
-        if (closestIndex !== currentIndex) {
-            setCurrentIndex(closestIndex);
-        }
     };
 
     return (
         <section id="portfolio" className="relative bg-surface overflow-hidden py-12 sm:py-16">
-            {/* Works Modal */}
-            {activeModal && (
-                <WorksModal
-                    serviceId={activeModal.id}
-                    serviceTitle={activeModal.title}
-                    accentColor={activeModal.accentColor}
-                    onClose={() => setActiveModal(null)}
-                />
-            )}
+            {/* Works Modal con exit transition real */}
+            <AnimatePresence>
+                {activeModal && (
+                    <WorksModal
+                        key={activeModal.id}
+                        serviceId={activeModal.id}
+                        serviceTitle={activeModal.title}
+                        accentColor={activeModal.accentColor}
+                        onClose={() => setActiveModal(null)}
+                    />
+                )}
+            </AnimatePresence>
 
             {/* Marcas que confían (solo celular; en desktop va en el Hero) */}
             <div className="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 mb-10">
                 <TrustedBrands />
             </div>
 
-            {/* Header Marquee */}
-            <div className="relative overflow-hidden border-y border-white/5 py-5 bg-white/[0.01] backdrop-blur-sm mb-10">
-                <motion.div
-                    animate={{ x: ["0%", "-50%"] }}
-                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                    className="flex whitespace-nowrap gap-16"
+            {/* Header Marquee (CSS GPU-composited) */}
+            <div className="relative overflow-hidden border-y border-white/10 py-5 bg-white/[0.015] mb-10">
+                <div
+                    className="flex w-max animate-marquee animate-marquee-pause whitespace-nowrap"
+                    style={{ "--marquee-duration": "32s" } as CSSProperties}
                 >
-                    {[...Array(4)].map((_, i) => (
-                        <div key={i} className="flex items-center gap-16">
+                    {[0, 1].map((copy) => (
+                        <div key={copy} className="flex items-center gap-16 pr-16" aria-hidden={copy === 1}>
                             <span className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter">
                                 SOLUCIONES 360°
                             </span>
@@ -370,7 +405,9 @@ export function Portfolio() {
                             <div className="w-2.5 h-2.5 bg-brand-blue rotate-45" />
                         </div>
                     ))}
-                </motion.div>
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-surface to-transparent z-10" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-surface to-transparent z-10" />
             </div>
 
             {/* Section Header with Navigation Controls */}
@@ -445,11 +482,10 @@ export function Portfolio() {
                 className="flex gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory px-4 sm:px-8 lg:px-[max(2rem,calc((100vw-1280px)/2+2rem))] py-4 select-none cursor-grab active:cursor-grabbing"
                 style={{ scrollBehavior: "smooth" }}
             >
-                {services.map((service, index) => (
+                {services.map((service) => (
                     <ServiceCard
                         key={service.id}
                         service={service}
-                        index={index}
                         onOpenModal={() => setActiveModal(service)}
                     />
                 ))}
@@ -477,15 +513,17 @@ export function Portfolio() {
             {/* Bottom CTA Banner */}
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                     className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-surface-raised via-surface to-surface-raised p-8 sm:p-12 lg:p-14 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl"
                 >
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(37,99,235,0.15),transparent_70%)] pointer-events-none" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_50%,rgba(var(--brand-blue-rgb),0.18),transparent_65%)] pointer-events-none" />
+                    <div className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-brand-blue/50 to-transparent pointer-events-none" />
 
                     <div className="relative z-10 text-center md:text-left">
-                        <p className="text-white/40 text-xs uppercase tracking-widest font-bold mb-2 flex items-center justify-center md:justify-start gap-2">
+                        <p className="text-white/50 text-xs uppercase tracking-widest font-bold mb-2 flex items-center justify-center md:justify-start gap-2">
                             <span className="w-2 h-2 rounded-full bg-brand-blue" />
                             ¿Listo para destacar tu negocio?
                         </p>
@@ -498,11 +536,11 @@ export function Portfolio() {
                     </div>
 
                     <a
-                        href="#mapa"
-                        className="relative z-10 px-8 sm:px-10 py-4 sm:py-5 bg-brand-blue text-white font-black uppercase tracking-widest text-xs sm:text-sm rounded-xl hover:bg-white hover:text-black transition-all duration-300 shadow-xl hover:shadow-[0_0_30px_rgba(220,38,38,0.5)] shrink-0 flex items-center gap-3 cursor-pointer"
+                        href="#contacto"
+                        className="group/cta relative z-10 px-8 sm:px-10 py-4 sm:py-5 bg-brand-blue text-white font-black uppercase tracking-widest text-xs sm:text-sm rounded-xl hover:bg-white hover:text-black transition-all duration-300 shadow-xl hover:shadow-[0_0_30px_rgba(var(--brand-blue-rgb),0.5)] active:scale-[0.98] shrink-0 flex items-center gap-3 cursor-pointer"
                     >
                         <span>HABLAR CON UN ASESOR</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
                     </a>
                 </motion.div>
             </div>

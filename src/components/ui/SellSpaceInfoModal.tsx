@@ -179,7 +179,7 @@ export function SellSpaceInfoModal({
                                 <button
                                     type="button"
                                     onClick={onOpenForm}
-                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-blue hover:bg-brand-blue/90 text-white rounded-xl font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_20px_-5px_rgba(var(--brand-blue),0.5)] cursor-pointer"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-blue hover:bg-brand-blue/90 text-white rounded-xl font-semibold transition-all hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_22px_-4px_rgba(var(--brand-blue-rgb),0.55)] cursor-pointer"
                                 >
                                     <span>Tasar mi espacio ahora</span>
                                     <ArrowRight className="w-4 h-4" />

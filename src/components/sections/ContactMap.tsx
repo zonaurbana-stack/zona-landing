@@ -23,8 +23,8 @@ interface ContactMapProps {
 export function ContactMap({ points }: ContactMapProps) {
     return (
         <section className="relative py-32 overflow-hidden bg-surface" id="mapa">
-            {/* Cyberpunk Grid Background */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(37,99,235,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(37,99,235,0.05)_1px,transparent_1px)] bg-[size:100px_100px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_80%)]" />
+            {/* Subtle Grid Background */}
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(var(--brand-blue-rgb),0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(var(--brand-blue-rgb),0.06)_1px,transparent_1px)] bg-[size:100px_100px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_80%)] pointer-events-none" />
 
             <div className="container px-4 mx-auto relative z-10">
                 <div className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -91,8 +91,9 @@ export function ContactMap({ points }: ContactMapProps) {
                     {/* Formulario debajo del mapa */}
                     <div
                         id="contacto"
-                        className="scroll-mt-28 bg-surface-raised border border-white/5 p-8 md:p-12 relative overflow-hidden group"
+                        className="scroll-mt-28 bg-surface-raised border border-white/10 p-8 md:p-12 relative overflow-hidden group rounded-sm"
                     >
+                        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-brand-blue/60 via-white/10 to-transparent" />
                         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                             <div className="lg:col-span-4">
                                 <h3 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none mb-6">ANUNCIÁ <br className="hidden lg:block" />AHORA</h3>

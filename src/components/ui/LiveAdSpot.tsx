@@ -82,9 +82,11 @@ export function LiveAdSpot({ spot, duration }: LiveAdSpotProps) {
 }
 
 function StatSpot({ value, label }: { value: number; label: string }) {
+    const reduceMotion = useReducedMotion();
     const [shown, setShown] = useState(0);
 
     useEffect(() => {
+        if (reduceMotion) return;
         const controls = animate(0, value, {
             duration: 1.6,
             delay: 0.2,
@@ -92,7 +94,9 @@ function StatSpot({ value, label }: { value: number; label: string }) {
             onUpdate: (v) => setShown(Math.round(v)),
         });
         return () => controls.stop();
-    }, [value]);
+    }, [value, reduceMotion]);
+
+    const displayed = reduceMotion ? value : shown;
 
     return (
         <div className="absolute inset-0 bg-[#0b0c0f] overflow-hidden">
@@ -100,7 +104,7 @@ function StatSpot({ value, label }: { value: number; label: string }) {
             <div className="absolute inset-0 opacity-[0.07] bg-[linear-gradient(rgba(255,255,255,1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,1)_1px,transparent_1px)] bg-[size:8cqw_8cqw]" />
             <div className="absolute left-[7cqw] right-[7cqw] bottom-[9cqw]">
                 <p className="font-display text-[26cqw] font-extralight leading-[0.8] tracking-tighter text-white tabular-nums">
-                    {shown}
+                    {displayed}
                 </p>
                 <div className="mt-[3cqw] flex items-center gap-[2cqw]">
                     <span className="h-[0.6cqw] w-[6cqw] bg-brand-blue" />

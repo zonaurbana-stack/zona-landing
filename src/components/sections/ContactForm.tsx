@@ -53,7 +53,7 @@ export function ContactForm() {
                         <Textarea id="message" name="message" className="bg-black/40 border-white/5 min-h-[140px]" placeholder="Detalles de la campaña..." />
                     </div>
 
-                    <Button type="submit" className="w-full md:w-auto md:px-10" variant="accent" disabled={isPending}>
+                    <Button type="submit" className="w-full md:w-auto md:px-10 cursor-pointer" variant="primary" disabled={isPending}>
                         {isPending ? "Enviando..." : "Enviar Solicitud"}
                     </Button>
                 </form>

@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { coverageLabels, type CoveragePoint } from "@/lib/coverage";
 
 interface LocationsMarqueeProps {
@@ -11,11 +9,10 @@ export function LocationsMarquee({ points }: LocationsMarqueeProps) {
     const labels = coverageLabels(points);
 
     return (
-        <div className="relative overflow-hidden border-y border-white/5 py-5 bg-white/[0.01] backdrop-blur-sm">
-            <motion.div
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-                className="flex w-max whitespace-nowrap"
+        <div className="relative overflow-hidden border-y border-white/10 py-5 bg-white/[0.015]">
+            <div
+                className="flex w-max animate-marquee animate-marquee-pause whitespace-nowrap"
+                style={{ "--marquee-duration": "50s" } as CSSProperties}
             >
                 {/* Dos copias iguales: al llegar a -50% el loop queda sin salto */}
                 {[0, 1].map((copy) => (
@@ -34,7 +31,10 @@ export function LocationsMarquee({ points }: LocationsMarqueeProps) {
                         ))}
                     </div>
                 ))}
-            </motion.div>
+            </div>
+            {/* Fades sutiles en los bordes */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-surface to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-surface to-transparent z-10" />
         </div>
     );
 }
