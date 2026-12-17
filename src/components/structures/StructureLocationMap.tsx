@@ -1,7 +1,6 @@
 import { ExternalLink, MapPin } from "lucide-react";
 import type { PublicStructure } from "@/lib/structures/schemas";
 import { getStructureAddress, hasCoordinates } from "@/lib/structures/helpers";
-import { StructuresMapView } from "./StructuresMapView";
 
 interface StructureLocationMapProps {
     structure: PublicStructure;
@@ -40,11 +39,12 @@ export function StructureLocationMap({ structure }: StructureLocationMapProps) {
                 </a>
             </div>
 
-            <StructuresMapView
-                structures={[structure]}
-                singleCenter={[structure.latitude, structure.longitude]}
-                zoom={14}
-                heightClassName="h-[340px] md:h-[420px]"
+            <iframe
+                title={`Mapa de ${structure.name}`}
+                src={`https://maps.google.com/maps?q=${structure.latitude},${structure.longitude}&z=15&hl=es&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="block w-full h-[300px] md:h-[390px] rounded-xl border border-white/10"
             />
         </section>
     );

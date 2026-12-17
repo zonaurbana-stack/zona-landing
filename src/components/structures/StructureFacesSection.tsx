@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Compass, Navigation, Maximize2, Check, ImageOff } from "lucide-react";
+import { Compass, Navigation, Maximize2, Check } from "lucide-react";
 import type { StructureFace } from "@/lib/structures/schemas";
 import { formatDimensions } from "@/lib/structures/helpers";
 
@@ -16,7 +16,7 @@ export function StructureFacesSection({
     selectedFaceId,
     onSelectFace,
 }: StructureFacesSectionProps) {
-    if (faces.length === 0) return null;
+    if (faces.length <= 1) return null;
 
     return (
         <section className="space-y-5">
@@ -49,8 +49,8 @@ export function StructureFacesSection({
                                     : "border-white/10"
                             }`}
                         >
-                            <div className="relative aspect-[16/9] w-full bg-surface-sunken">
-                                {primaryImage ? (
+                            {primaryImage && (<div className="relative aspect-[16/9] w-full bg-surface-sunken">
+                                
                                     <Image
                                         src={primaryImage.url}
                                         alt={primaryImage.alt || face.label}
@@ -58,19 +58,12 @@ export function StructureFacesSection({
                                         sizes="(max-width: 768px) 100vw, 50vw"
                                         className="object-cover"
                                     />
-                                ) : (
-                                    <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-neutral-500">
-                                        <ImageOff className="w-6 h-6" />
-                                        <span className="text-xs">Sin fotografía cargada</span>
-                                    </div>
-                                )}
-
                                 {primaryImage?.is_illustrative && (
                                     <span className="absolute bottom-2.5 left-3 rounded-md bg-black/75 border border-white/15 px-2 py-0.5 text-[10px] font-medium text-neutral-200 backdrop-blur-md">
                                         Imagen ilustrativa
                                     </span>
                                 )}
-                            </div>
+                            </div>)}
 
                             <div className="p-5 space-y-3">
                                 <h3 className="text-base font-bold text-white">

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Navbar } from "@/components/layout/Navbar";
@@ -36,7 +37,10 @@ export default async function ProposalPage({ params, searchParams }: {
         <Navbar />
         <main className="pt-32 bg-surface-sunken text-white">
             <header className="mx-auto max-w-[1440px] px-4 md:px-8">
-                <h1 className="font-display text-4xl font-semibold">{data.name}</h1>
+                <h1 className="inline-flex max-w-full items-center gap-4 rounded-lg border-2 border-white/80 px-4 py-3 font-sans text-xl font-semibold uppercase leading-tight tracking-wide text-white sm:px-6 sm:text-3xl">
+                    <ArrowUpRight aria-hidden="true" className="size-7 shrink-0 text-brand-blue sm:size-9" />
+                    {data.name}
+                </h1>
                 {cards.length > 1 && <nav aria-label="Fichas de la propuesta" className="mt-6 flex flex-wrap gap-4">
                     {cards.map(card => <Link key={card.id} href={`?ficha=${card.id}`}
                         aria-current={card.id === selected.id ? "page" : undefined}

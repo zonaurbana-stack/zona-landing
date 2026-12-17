@@ -28,7 +28,7 @@ export function StructureDetailView({
     showPublicInquiry = true,
     showBackLink = true,
 }: StructureDetailViewProps) {
-    const [selectedFace, setSelectedFace] = useState<StructureFace | null>(null);
+    const [selectedFace, setSelectedFace] = useState<StructureFace | null>(structure.faces.length === 1 ? structure.faces[0] : null);
     const gallery = getStructureGallery(structure);
 
     const structureInterest = selectedFace

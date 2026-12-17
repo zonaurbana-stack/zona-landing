@@ -1,6 +1,6 @@
 export const COMMERCIAL_ADVISOR = {
-    name: "Matías Vagli",
-    role: "Asesor comercial · Zona Urbana Publicidad",
+    name: "Matías",
+    role: "Administrador del sistema comercial",
     email: "vaglimatias@zonaurbanapublicidad.com.ar",
 } as const;
 

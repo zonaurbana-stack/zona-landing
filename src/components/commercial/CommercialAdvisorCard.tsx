@@ -42,10 +42,10 @@ export function CommercialAdvisorCard({
 
             <a
                 href={mailtoHref}
-                className="mt-5 inline-flex items-center gap-2.5 text-sm font-medium text-white bg-white/[0.06] hover:bg-brand-blue border border-white/10 hover:border-brand-blue rounded-lg px-4 py-2.5 transition-all duration-200 break-all"
+                className="mt-5 inline-flex items-center gap-2.5 text-sm font-medium text-white bg-white/[0.06] hover:bg-brand-blue border border-white/10 hover:border-brand-blue rounded-lg px-4 py-2.5 transition-all duration-200"
             >
                 <Mail className="w-4 h-4 shrink-0" />
-                <span>{COMMERCIAL_ADVISOR.email}</span>
+                <span>Escribile a Matías</span>
                 <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-75" />
             </a>
         </div>

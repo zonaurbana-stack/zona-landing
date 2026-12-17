@@ -99,7 +99,7 @@ export function StructureDetailHero({
                                 )}
                             </div>
 
-                            <h1 className="text-3xl sm:text-4xl md:text-[2.6rem] font-black text-white tracking-tight leading-[1.05]">
+                            <h1 className="inline-block rounded-lg border-2 border-white/80 bg-surface-sunken px-4 py-3 font-sans text-2xl sm:text-3xl font-semibold uppercase tracking-wide leading-tight text-white">
                                 {structure.name}
                             </h1>
 
