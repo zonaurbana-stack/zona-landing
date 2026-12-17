@@ -14,6 +14,7 @@ export function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const isStructuresRoute = pathname.startsWith("/estructuras");
+    const isFormatsRoute = pathname.startsWith("/formatos");
 
     useEffect(() => {
         const handleScroll = () => {
@@ -28,7 +29,7 @@ export function Navbar() {
         <nav
             className={cn(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
-                scrolled || isStructuresRoute
+                scrolled || isStructuresRoute || isFormatsRoute
                     ? "bg-surface/85 backdrop-blur-md border-white/10 py-3.5"
                     : "bg-transparent py-6"
             )}
@@ -56,7 +57,15 @@ export function Navbar() {
                 </Link>
 
                 <div className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
-                    <Link href="/formatos" className="hover:text-white">Formatos</Link>
+                    <Link
+                        href="/formatos"
+                        className={cn(
+                            "transition-colors hover:text-white",
+                            isFormatsRoute && "text-white font-semibold"
+                        )}
+                    >
+                        Formatos
+                    </Link>
                     <Link href="/#portfolio" className="hover:text-white transition-colors">
                         Nuestra Red
                     </Link>

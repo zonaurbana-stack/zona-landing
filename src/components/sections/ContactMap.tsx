@@ -89,7 +89,10 @@ export function ContactMap({ points }: ContactMapProps) {
                     </div>
 
                     {/* Formulario debajo del mapa */}
-                    <div className="bg-surface-raised border border-white/5 p-8 md:p-12 relative overflow-hidden group">
+                    <div
+                        id="contacto"
+                        className="scroll-mt-28 bg-surface-raised border border-white/5 p-8 md:p-12 relative overflow-hidden group"
+                    >
                         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                             <div className="lg:col-span-4">
                                 <h3 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none mb-6">ANUNCIÁ <br className="hidden lg:block" />AHORA</h3>
