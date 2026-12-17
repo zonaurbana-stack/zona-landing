@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Search, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -56,17 +56,7 @@ export function Navbar() {
                 </Link>
 
                 <div className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
-                    <Link
-                        href="/estructuras"
-                        className={cn(
-                            "transition-colors",
-                            isStructuresRoute
-                                ? "text-white font-semibold"
-                                : "hover:text-white"
-                        )}
-                    >
-                        Estructuras
-                    </Link>
+                    <Link href="/formatos" className="hover:text-white">Formatos</Link>
                     <Link href="/#portfolio" className="hover:text-white transition-colors">
                         Nuestra Red
                     </Link>
@@ -82,13 +72,6 @@ export function Navbar() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                    <Link
-                        href="/estructuras"
-                        aria-label="Explorar estructuras publicitarias"
-                        className="text-neutral-300 hover:text-white transition-colors"
-                    >
-                        <Search className="w-5 h-5" />
-                    </Link>
 
                     {/* Mobile Menu Toggle */}
                     <button
@@ -113,16 +96,7 @@ export function Navbar() {
                         className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl md:hidden pt-24 px-6 flex flex-col"
                     >
                         <div className="flex flex-col gap-6 text-2xl font-medium text-white/80">
-                            <Link
-                                href="/estructuras"
-                                onClick={() => setIsMenuOpen(false)}
-                                className={cn(
-                                    "border-b border-white/10 pb-4 hover:text-white hover:border-brand-blue/50 transition-all",
-                                    isStructuresRoute && "text-white border-brand-blue/60"
-                                )}
-                            >
-                                Estructuras
-                            </Link>
+                            <Link href="/formatos" onClick={() => setIsMenuOpen(false)} className="border-b border-white/10 pb-4">Formatos</Link>
                             <Link
                                 href="/#portfolio"
                                 onClick={() => setIsMenuOpen(false)}

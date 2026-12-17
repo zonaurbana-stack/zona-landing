@@ -1,3 +1,9 @@
+## Propuestas comerciales
+
+La sección pública es `/formatos`. Desde **Zona Pros → Catálogo → Propuestas por enlace**, un administrador elige fichas habilitadas, guarda la propuesta y copia su enlace. Puede cambiar la selección conservando la misma dirección. La landing consulta Zona Pros en cada visita y permite recorrer las fichas de esa propuesta.
+
+Las direcciones `/estructuras/<código>` llevan la directiva `noindex` y se omiten del sitemap. Cualquier persona que reciba el enlace puede abrirlo. La integración requiere el endpoint `GET /api/v1/proposals/{key}` y la migración `002_commercial_proposals` en Zona Pros.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

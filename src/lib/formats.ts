@@ -6,12 +6,12 @@ export interface BillboardFormat {
 
 /** Fallback inicial seguro en caso de fallo de red, backend apagado o respuesta inválida */
 export const DEFAULT_FORMATS: BillboardFormat[] = [
-    { type: "refugio", label: "Refugio", count: 67 },
-    { type: "cartelera_simple", label: "Cartelería", count: 34 },
+    { type: "refugio", label: "Refugio", count: 66 },
+    { type: "cartelera_simple", label: "Cartelería", count: 40 },
     { type: "pantalla_trasnluminada", label: "Pantalla transluminada", count: 20 },
     { type: "columna", label: "Columna", count: 5 },
     { type: "terraza", label: "Terraza", count: 5 },
-    { type: "medianera", label: "Medianera", count: 2 },
+    { type: "medianera", label: "Medianera", count: 3 },
     { type: "pantalla_led", label: "Pantalla LED", count: 1 },
 ];
 
@@ -53,7 +53,7 @@ export async function getBillboardFormats(): Promise<BillboardFormat[]> {
             if (isValidFormatItem(item)) {
                 validated.push({
                     type: item.type,
-                    label: item.label,
+                    label: DEFAULT_FORMATS.find((format) => format.type === item.type)?.label ?? item.label,
                     count: Math.round(item.count),
                 });
             }

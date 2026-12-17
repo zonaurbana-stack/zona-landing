@@ -1,0 +1,83 @@
+.page {
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.header {
+    background: var(--surface-sunken);
+    color: #fff;
+    padding-top: 8rem;
+}
+
+.intro, .gallery {
+    width: min(90%, 84rem);
+    margin-inline: auto;
+}
+
+.intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid #555653;
+}
+
+.intro h1, .caption h2 {
+    font-family: var(--font-outfit), sans-serif;
+    font-weight: 600;
+    letter-spacing: -.05em;
+    line-height: 1;
+}
+
+.intro h1 {
+    font-size: clamp(4rem, 9vw, 8.5rem);
+}
+
+.intro p { font-size: 1.125rem; }
+.intro a {
+    display: inline-block;
+    margin-top: .6rem;
+    color: #dedbd3;
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+
+.gallery {
+    padding-block: clamp(2rem, 4vw, 4rem) 5rem;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2.5rem clamp(1rem, 2vw, 2rem);
+}
+
+.gallery li { grid-column: span 3; }
+.gallery li:first-child { grid-column: span 4; }
+.gallery li:nth-child(2), .gallery li:nth-child(n+5) { grid-column: span 2; }
+
+.frame {
+    position: relative;
+    height: clamp(12rem, 23vw, 21rem);
+    overflow: hidden;
+    background: var(--surface-raised);
+}
+.gallery li:nth-child(-n+2) .frame { height: clamp(16rem, 28vw, 24rem); }
+.photo { object-fit: cover; }
+
+.caption {
+    border-bottom: 1px solid rgb(255 255 255 / 20%);
+    padding-block: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.caption h2 { font-size: clamp(1.5rem, 2.4vw, 2.4rem); }
+.caption p { color: #d4d4d8; font-size: .9rem; }
+
+@media (max-width: 700px) {
+    .header { padding-top: 6rem; }
+    .intro { align-items: flex-start; flex-direction: column; padding-block: 1.75rem; }
+    .gallery { display: flex; flex-direction: column; gap: 1.75rem; }
+    .gallery li .frame, .gallery li:nth-child(-n+2) .frame { height: auto; aspect-ratio: 16 / 10; }
+}

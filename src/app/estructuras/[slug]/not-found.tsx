@@ -15,19 +15,19 @@ export default function StructureNotFound() {
                     </div>
                     <div className="space-y-2">
                         <h1 className="text-2xl font-bold text-white">
-                            Ubicación no disponible
+                            Propuesta no disponible
                         </h1>
                         <p className="text-sm text-neutral-300 leading-relaxed">
-                            La estructura que buscás no existe o actualmente no está publicada. Podés explorar el resto del catálogo o consultar directamente con nuestro asesor comercial.
+                            Revisá el enlace que recibiste o pedile una copia a tu asesor comercial.
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <Link
-                            href="/estructuras"
+                            href="/formatos"
                             className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-brand-blue hover:bg-brand-blue/90 text-sm font-semibold text-white transition-colors"
                         >
                             <ArrowLeft className="w-4 h-4" />
-                            Ver todas las estructuras
+                            Ver formatos
                         </Link>
                         <a
                             href={buildAdvisorMailto("Consulta por ubicación publicitaria")}
