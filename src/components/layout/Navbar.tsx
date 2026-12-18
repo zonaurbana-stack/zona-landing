@@ -10,7 +10,9 @@ import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 
 const NAV_LINKS = [
     { href: "/", label: "Inicio", exact: true },
-    { href: "/formatos", label: "Formatos", isFormats: true },
+    { href: "/asi-trabajamos", label: "Así Trabajamos", prefix: "/asi-trabajamos" },
+    { href: "/formatos", label: "Formatos", prefix: "/formatos" },
+    { href: "/nuestro-equipo", label: "Nuestro Equipo", prefix: "/nuestro-equipo" },
     { href: "/#portfolio", label: "Nuestra Red" },
     { href: "/#ofrece", label: "Ofrece tu espacio" },
     { href: "/#mapa", label: "Mapa de Cobertura" },
@@ -22,8 +24,11 @@ export function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const isStructuresRoute = pathname.startsWith("/estructuras");
-    const isFormatsRoute = pathname.startsWith("/formatos");
+    const isSubpageRoute =
+        pathname.startsWith("/estructuras") ||
+        pathname.startsWith("/formatos") ||
+        pathname.startsWith("/asi-trabajamos") ||
+        pathname.startsWith("/nuestro-equipo");
 
     const { scrollYProgress } = useScroll();
     const scaleX = useSpring(scrollYProgress, {
@@ -61,7 +66,7 @@ export function Navbar() {
             <nav
                 className={cn(
                     "fixed top-0 left-0 right-0 z-50 transition-[background-color,padding,border-color] duration-300 border-b border-transparent",
-                    scrolled || isStructuresRoute || isFormatsRoute
+                    scrolled || isSubpageRoute
                         ? "bg-surface/85 backdrop-blur-md border-white/10 py-3.5"
                         : "bg-transparent py-6"
                 )}
@@ -88,11 +93,11 @@ export function Navbar() {
                         </div>
                     </Link>
 
-                    <div className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
+                    <div className="hidden lg:flex items-center gap-6 text-sm font-medium text-neutral-300">
                         {NAV_LINKS.map((item) => {
                             const isActive =
                                 (item.exact && pathname === "/") ||
-                                (item.isFormats && isFormatsRoute);
+                                (item.prefix ? pathname.startsWith(item.prefix) : false);
                             return (
                                 <Link
                                     key={item.label}
@@ -116,7 +121,7 @@ export function Navbar() {
                             type="button"
                             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
                             aria-expanded={isMenuOpen}
-                            className="md:hidden text-neutral-300 hover:text-white transition-colors z-50 relative cursor-pointer"
+                            className="lg:hidden text-neutral-300 hover:text-white transition-colors z-50 relative cursor-pointer"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                         >
                             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -140,7 +145,7 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -16 }}
                         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                        className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl md:hidden pt-28 px-6 flex flex-col"
+                        className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl lg:hidden pt-28 px-6 flex flex-col"
                     >
                         <div className="flex flex-col gap-6 text-2xl font-medium text-white/80">
                             {NAV_LINKS.map((item) => (

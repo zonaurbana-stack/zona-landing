@@ -54,7 +54,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Accesos, avenidas y esquinas clave",
     },
     pantalla_trasnluminada: {
-        photo: "/via-publica/pantalla-transluminada.jpeg",
+        photo: "/via-publica/pantalla-transluminada-v2.jpeg",
         alt: "Pantalla transluminada con publicidad de McDonald’s junto a la ruta provincial 58",
         tag: "BACKLIGHT 24H",
         description:
@@ -63,7 +63,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Rutas provinciales y corredores rápidos",
     },
     pantalla_transluminada: {
-        photo: "/via-publica/pantalla-transluminada.jpeg",
+        photo: "/via-publica/pantalla-transluminada-v2.jpeg",
         alt: "Pantalla transluminada con publicidad de McDonald’s junto a la ruta provincial 58",
         tag: "BACKLIGHT 24H",
         description:
@@ -99,7 +99,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Edificios sobre avenidas comerciales",
     },
     pantalla_led: {
-        photo: "/via-publica/pantalla-led-ypf.jpeg",
+        photo: "/via-publica/pantalla-led-ypf-v2.jpeg",
         alt: "Pantalla LED sobre un local con una campaña de YPF y la selección argentina",
         tag: "DIGITAL LED FULL HD",
         description:
