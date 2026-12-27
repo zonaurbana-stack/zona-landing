@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 import { TrustedBrands } from "@/components/ui/TrustedBrands";
 import { BillboardFormat } from "@/lib/formats";
 import { AvailableFormatsStrip } from "@/components/ui/AvailableFormatsStrip";
 import { LiveAdScreen } from "@/components/ui/LiveAdScreen";
 
 const SLIDE_DURATION_MS = 5000;
+
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function subscribeToReducedMotion(onChange: () => void) {
@@ -33,8 +34,8 @@ const slides = [
         format: "Monoposte 10x5m",
         impact: "+500K",
         tag: "DISPONIBLE"
-    },  
-    
+    },
+
     {
         image: "/via-publica/refuj2.jpg",
         title: "Refugio Zona Urbana",
@@ -67,7 +68,7 @@ const slides = [
         impact: "+1M",
         tag: "PREMIUM"
     },
-    
+
     {
         image: "/via-publica/portada.jpeg",
         title: "Stand ICBC",
@@ -76,7 +77,7 @@ const slides = [
         impact: "+300K",
         tag: "PREMIUM"
     },
-   
+
 
     {
         image: "/via-publica/mac3.jpeg",
@@ -85,9 +86,9 @@ const slides = [
         format: "Skyscraper 25x15m",
         impact: "+1.2M",
         tag: "DISPONIBLE"
-    }, 
-    
-    
+    },
+
+
     {
         image: "/via-publica/pantalla.jpg",
         title: "Impacto Nocturno",
@@ -96,8 +97,8 @@ const slides = [
         impact: "+1M",
         tag: "PREMIUM"
     },
-    
-    
+
+
     {
         image: "/via-publica/po1.jpeg",
         title: "Sector Cowork",
@@ -106,7 +107,7 @@ const slides = [
         impact: "+300K",
         tag: "PREMIUM"
     },
-   
+
     {
         image: "/via-publica/trocha.jpeg",
         title: "Paseo La Trocha",
@@ -123,8 +124,8 @@ const slides = [
         impact: "+400K",
         tag: "DISPONIBLE"
     },
-   
-   
+
+
 
 ];
 
@@ -133,9 +134,9 @@ interface HeroProps {
 }
 
 export function Hero({ formats = [] }: HeroProps) {
-    const galleryRef = useRef<HTMLDivElement>(null);
-    const isGalleryInView = useInView(galleryRef, { amount: 0.1 });
-    const prefersReducedMotion = useSyncExternalStore(
+    const sectionRef = useRef<HTMLElement>(null);
+    const isHeroInView = useInView(sectionRef, { amount: 0.1 });
+    const reduceMotion = useSyncExternalStore(
         subscribeToReducedMotion,
         () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
         () => false,
@@ -143,147 +144,240 @@ export function Hero({ formats = [] }: HeroProps) {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [playbackPreference, setPlaybackPreference] = useState<boolean | null>(null);
     const [isPhotoHovered, setIsPhotoHovered] = useState(false);
-    const isPlaying = playbackPreference ?? !prefersReducedMotion;
-    const shouldRotate = isPlaying && isGalleryInView && !isPhotoHovered;
-    const activeSlide = slides[currentIndex];
-    const hasFormats = formats.length > 0;
-    const activeFormats = formats.reduce((sum, format) => sum + format.count, 0);
+    const isPlaying = playbackPreference ?? !reduceMotion;
 
+    const activeSlide = slides[currentIndex % slides.length];
+    const hasFormats = formats && formats.length > 0;
+    const activeFormats = formats.reduce((sum, f) => sum + f.count, 0);
+
+    const shouldAutoAdvance = isHeroInView && isPlaying && !isPhotoHovered;
+
+    // Auto-avance pausado cuando el usuario sale del Hero o pasa el cursor sobre el carrusel
     useEffect(() => {
-        if (!shouldRotate) return;
-
-        const timer = window.setInterval(() => {
-            setCurrentIndex((index) => (index + 1) % slides.length);
+        if (!shouldAutoAdvance) return;
+        const timer = setInterval(() => {
+            setCurrentIndex((prev) => (prev + 1) % slides.length);
         }, SLIDE_DURATION_MS);
-        return () => window.clearInterval(timer);
-    }, [shouldRotate]);
+        return () => clearInterval(timer);
+    }, [shouldAutoAdvance]);
 
+    // Precargar la siguiente foto para transición sin parpadeo
     useEffect(() => {
-        const adjacentIndexes = [
-            (currentIndex - 1 + slides.length) % slides.length,
-            (currentIndex + 1) % slides.length,
-        ];
-
-        for (const index of adjacentIndexes) {
-            const image = new window.Image();
-            image.src = slides[index].image;
-        }
+        const nextSlide = slides[(currentIndex + 1) % slides.length];
+        if (!nextSlide) return;
+        const img = new window.Image();
+        img.src = nextSlide.image;
     }, [currentIndex]);
 
-    const pause = () => setPlaybackPreference(false);
-    const moveBy = (offset: number) => {
-        pause();
-        setCurrentIndex((index) => (index + offset + slides.length) % slides.length);
-    };
-
     return (
-        <section className="relative overflow-hidden bg-brand-darker pt-20">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/via-publica/zonanoche.jpg')] bg-cover bg-center opacity-15" />
-                <div className="absolute inset-0 bg-linear-to-b from-transparent to-brand-darker" />
+        <section ref={sectionRef} className="relative min-h-[90vh] flex flex-col justify-center bg-surface overflow-hidden pt-20">
+            {/* Background Grid & Effects */}
+            <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                {/* Main Background Image */}
+                <div
+                    className="absolute inset-0 bg-cover bg-center opacity-40 scale-105"
+                    style={{ backgroundImage: 'url(/via-publica/zonanoche.jpg)' }}
+                />
+
+                {/* Overlays for Depth */}
+                <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface/80 to-transparent" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(var(--brand-blue-rgb),0.16)_0%,transparent_60%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_25%_35%,black,transparent_70%)]" />
             </div>
 
-            <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 pt-10 md:px-12 lg:pb-16 lg:pt-16">
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 xl:gap-14">
-                    <div className="space-y-6 lg:col-span-5">
-                        <h1 className="text-[clamp(2.5rem,10vw,4.5rem)] font-black uppercase leading-[0.95] tracking-[-0.04em] text-white lg:text-[clamp(3.25rem,5vw,5.5rem)]">
-                            <span className="block">Tu marca</span>
-                            <span className="block">sin límites</span>
+            {/* Pantalla digital: ocupa el hueco a la derecha del container en pantallas anchas */}
+            <div
+                className="hidden min-[110rem]:block absolute z-10 top-28 w-[clamp(200px,calc(100vw-1536px-96px),320px)]"
+                style={{ right: "max(1.5rem, calc((100vw - 1536px - clamp(200px, calc(100vw - 1536px - 96px), 320px)) / 2))" }}
+            >
+                <LiveAdScreen activeFormats={activeFormats} href="#mapa" />
+            </div>
+
+            <div className="container relative z-10 px-6 md:px-12 xl:px-24 py-12 lg:py-20">
+                {/* TOP (desktop): AVAILABLE FORMATS LIVE — en celular va debajo del carrusel */}
+                {hasFormats && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="hidden lg:block mb-14"
+                    >
+                        <AvailableFormatsStrip formats={formats} />
+                    </motion.div>
+                )}
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-12 items-center">
+
+                    {/* LEFT: CONTENT */}
+                    <div className="@container lg:col-span-5 space-y-10">
+                        <motion.div
+                            initial={{ opacity: 0, x: -16 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                            className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10"
+                        >
+                            <span className="relative flex h-2 w-2">
+                                {!reduceMotion && (
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-blue opacity-75" />
+                                )}
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-blue" />
+                            </span>
+                            <span className="text-[10px] font-black uppercase tracking-[0.35em] text-white/70">Líderes en Publicidad Exterior</span>
+                        </motion.div>
+
+                        <h1 className="space-y-2">
+                            <motion.span
+                                initial={{ opacity: 0, y: 24 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                                className="block whitespace-nowrap text-[clamp(2rem,12vw,3rem)] lg:text-[clamp(2.75rem,18cqw,6rem)] font-black text-white uppercase tracking-tighter leading-[0.85]"
+                            >
+                                TU MARCA
+                            </motion.span>
+                            <motion.span
+                                initial={{ opacity: 0, y: 24 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                                className="block whitespace-nowrap text-[clamp(2rem,12vw,3rem)] lg:text-[clamp(2.75rem,18cqw,6rem)] font-black text-brand-blue uppercase tracking-tighter leading-[0.85] text-glow"
+                            >
+                                SIN LÍMITES
+                            </motion.span>
                         </h1>
-                        <p className="max-w-md text-base leading-relaxed text-white/85 sm:text-lg">
-                            Publicidad en vía pública. Conectamos tu marca con audiencias reales en los puntos más estratégicos del país.
-                        </p>
-                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                            <a
-                                href="#contacto"
-                                className="inline-flex min-h-11 items-center rounded-md bg-red-700 px-5 text-sm font-bold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                            >
-                                Consultar por una campaña
-                            </a>
-                            <a
-                                href="#mapa"
-                                className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                            >
-                                Ver mapa de cobertura
-                            </a>
-                        </div>
+
+                        <motion.p
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.7, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                            className="text-lg text-white/55 max-w-md leading-relaxed"
+                        >
+                            Estrategias masivas de impacto visual. Conectamos tu marca con audiencias reales en los puntos más estratégicos del país.
+                        </motion.p>
                     </div>
 
-                    <div
-                        ref={galleryRef}
-                        role="group"
-                        aria-label="Galería de cartelería"
-                        className="relative w-full max-w-3xl lg:col-span-7 lg:ml-auto"
-                    >
-                        <figure
+                    {/* RIGHT: PHOTO CAROUSEL */}
+                    <div className="lg:col-span-7 relative w-full mt-8 lg:mt-0">
+
+                        {/* Carousel */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.97 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                             onPointerEnter={(event) => {
                                 if (event.pointerType === "mouse") setIsPhotoHovered(true);
                             }}
                             onPointerLeave={() => setIsPhotoHovered(false)}
-                            className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface-raised sm:aspect-video lg:aspect-[4/3]"
+                            role="group"
+                            aria-label="Galería de cartelería"
+                            className="group/carousel relative w-full aspect-video lg:aspect-[4/3] max-w-3xl ml-auto"
                         >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                                src={activeSlide.image}
-                                alt=""
-                                decoding="async"
-                                className="absolute inset-0 h-full w-full object-cover"
-                            />
-                            <figcaption
-                                aria-live={isPlaying ? "off" : "polite"}
-                                aria-atomic="true"
-                                className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/95 via-black/75 to-transparent px-5 pb-5 pt-12 sm:px-8 sm:pb-7"
-                            >
-                                <p className="text-sm font-medium text-white/90">{activeSlide.format} · {activeSlide.tag}</p>
-                                <p className="mt-1 font-display text-xl font-bold text-white sm:text-3xl">{activeSlide.title}</p>
-                                <p className="text-sm text-white/90">{activeSlide.location}</p>
-                            </figcaption>
-                        </figure>
+                            {/* Frames Decorative */}
+                            <div className="absolute -inset-4 border border-white/5 rounded-[2rem] pointer-events-none transition-colors duration-500 group-hover/carousel:border-white/10" />
+                            <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-brand-blue/25 via-transparent to-white/10 opacity-60 pointer-events-none" />
 
-                        <div className="mt-3 flex items-center gap-3">
-                            <button
-                                type="button"
-                                onClick={() => setPlaybackPreference(!isPlaying)}
-                                aria-label={isPlaying ? "Pausar carrusel" : "Reproducir carrusel"}
-                                className="inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/45 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                            >
-                                {isPlaying ? <Pause aria-hidden="true" className="size-5" /> : <Play aria-hidden="true" className="size-5" />}
-                            </button>
-                            <button
-                                type="button"
-                                onFocus={pause}
-                                onClick={() => moveBy(-1)}
-                                aria-label="Imagen anterior"
-                                className="inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/45 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                            >
-                                <ChevronLeft aria-hidden="true" className="size-5" />
-                            </button>
-                            <button
-                                type="button"
-                                onFocus={pause}
-                                onClick={() => moveBy(1)}
-                                aria-label="Siguiente imagen"
-                                className="inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/45 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                            >
-                                <ChevronRight aria-hidden="true" className="size-5" />
-                            </button>
-                            <span className="text-sm tabular-nums text-white/85">
-                                Foto {currentIndex + 1} de {slides.length}
-                            </span>
-                        </div>
+                            {/* Pantalla digital en notebooks: flota sobre la esquina del carrusel.
+                                En pantallas anchas va arriba a la derecha, fuera del container. */}
+                            <div className="hidden lg:block min-[110rem]:hidden absolute z-20 -top-12 -right-6 xl:-right-10 w-[210px] xl:w-[240px]">
+                                <LiveAdScreen activeFormats={activeFormats} href="#mapa" showPole={false} />
+                            </div>
+
+                            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-surface-raised shadow-2xl">
+                                <AnimatePresence initial={false}>
+                                    <motion.div
+                                        key={currentIndex}
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+                                        className="absolute inset-0 will-change-transform"
+                                    >
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={activeSlide.image}
+                                            alt={activeSlide.title}
+                                            decoding="async"
+                                            className="absolute inset-0 w-full h-full object-cover object-center animate-ken-burns"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+                                        {/* Slide Content */}
+                                        <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-28">
+                                            <div className="flex flex-wrap items-center gap-2 mb-3">
+                                                <span className="px-3 py-1 bg-brand-blue text-[10px] font-black text-white uppercase tracking-widest rounded-sm inline-block shadow-lg">
+                                                    {activeSlide.tag}
+                                                </span>
+                                                <span className="px-2.5 py-1 bg-black/55 backdrop-blur-sm border border-white/15 text-[10px] font-semibold text-white/80 uppercase tracking-wider rounded-sm">
+                                                    {activeSlide.format}
+                                                </span>
+                                            </div>
+                                            <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-1">
+                                                {activeSlide.title}
+                                            </h3>
+                                            <p className="text-xs sm:text-sm text-white/60 font-medium uppercase tracking-widest">
+                                                {activeSlide.location}
+                                            </p>
+                                        </div>
+                                    </motion.div>
+                                </AnimatePresence>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setPlaybackPreference(!isPlaying)}
+                                    aria-label={isPlaying ? "Pausar carrusel" : "Reproducir carrusel"}
+                                    className="absolute left-3 top-3 z-10 inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/65 text-white hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                >
+                                    {isPlaying ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
+                                </button>
+
+                                <div aria-hidden="true" className="absolute bottom-8 right-8 z-10 hidden items-center gap-1.5 sm:flex">
+                                    {slides.map((_, i) => (
+                                        <span
+                                            key={i}
+                                            className={`relative h-1.5 overflow-hidden rounded-full bg-white/25 motion-safe:transition-[width] ${i === currentIndex ? "w-8" : "w-1.5"}`}
+                                        >
+                                            {i === currentIndex && (
+                                                <motion.span
+                                                    key={`progress-${currentIndex}-${shouldAutoAdvance}`}
+                                                    className="absolute inset-0 bg-brand-blue origin-left will-change-transform"
+                                                    initial={{ scaleX: shouldAutoAdvance ? 0 : 1 }}
+                                                    animate={{ scaleX: 1 }}
+                                                    transition={{
+                                                        duration: shouldAutoAdvance ? SLIDE_DURATION_MS / 1000 : 0,
+                                                        ease: "linear",
+                                                    }}
+                                                />
+                                            )}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
 
-                <div className={`mt-10 items-center gap-8 border-t border-white/15 pt-8 lg:grid-cols-[minmax(0,1fr)_14rem] ${hasFormats ? "grid" : "hidden lg:grid"}`}>
-                    {hasFormats && <AvailableFormatsStrip formats={formats} />}
-                    <div className="hidden w-56 lg:col-start-2 lg:row-start-1 lg:block">
-                        <LiveAdScreen activeFormats={activeFormats} href="#mapa" showPole={false} />
+                {/* MOBILE: AVAILABLE FORMATS LIVE */}
+                {hasFormats && (
+                    <div className="lg:hidden mt-16">
+                        <AvailableFormatsStrip formats={formats} />
                     </div>
-                </div>
+                )}
 
-                <div className="mt-10 hidden border-t border-white/15 pt-8 lg:block">
+                {/* BOTTOM (desktop): BRANDS MARQUEE — en celular va en Portfolio */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    className="hidden lg:block mt-24 pt-12 border-t border-white/5"
+                >
                     <TrustedBrands />
-                </div>
+                </motion.div>
+            </div>
+
+            {/* Scroll Indicator (CSS GPU-composited) */}
+            <div
+                aria-hidden="true"
+                className="animate-scroll-cue absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
+            >
+                <div className="w-px h-12 bg-gradient-to-b from-transparent via-white/70 to-brand-blue" />
             </div>
         </section>
     );
