@@ -1,11 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useInView } from "framer-motion";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { TrustedBrands } from "@/components/ui/TrustedBrands";
 import { BillboardFormat } from "@/lib/formats";
 import { AvailableFormatsStrip } from "@/components/ui/AvailableFormatsStrip";
 import { LiveAdScreen } from "@/components/ui/LiveAdScreen";
+
+const SLIDE_DURATION_MS = 5000;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeToReducedMotion(onChange: () => void) {
+    const preference = window.matchMedia(REDUCED_MOTION_QUERY);
+    preference.addEventListener("change", onChange);
+    return () => preference.removeEventListener("change", onChange);
+}
 
 const slides = [
     {
@@ -123,10 +133,30 @@ interface HeroProps {
 }
 
 export function Hero({ formats = [] }: HeroProps) {
+    const galleryRef = useRef<HTMLDivElement>(null);
+    const isGalleryInView = useInView(galleryRef, { amount: 0.1 });
+    const prefersReducedMotion = useSyncExternalStore(
+        subscribeToReducedMotion,
+        () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+        () => false,
+    );
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [playbackPreference, setPlaybackPreference] = useState<boolean | null>(null);
+    const [isPhotoHovered, setIsPhotoHovered] = useState(false);
+    const isPlaying = playbackPreference ?? !prefersReducedMotion;
+    const shouldRotate = isPlaying && isGalleryInView && !isPhotoHovered;
     const activeSlide = slides[currentIndex];
     const hasFormats = formats.length > 0;
     const activeFormats = formats.reduce((sum, format) => sum + format.count, 0);
+
+    useEffect(() => {
+        if (!shouldRotate) return;
+
+        const timer = window.setInterval(() => {
+            setCurrentIndex((index) => (index + 1) % slides.length);
+        }, SLIDE_DURATION_MS);
+        return () => window.clearInterval(timer);
+    }, [shouldRotate]);
 
     useEffect(() => {
         const adjacentIndexes = [
@@ -140,41 +170,21 @@ export function Hero({ formats = [] }: HeroProps) {
         }
     }, [currentIndex]);
 
-    const goPrev = () => setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
-    const goNext = () => setCurrentIndex((prev) => (prev + 1) % slides.length);
+    const pause = () => setPlaybackPreference(false);
+    const moveBy = (offset: number) => {
+        pause();
+        setCurrentIndex((index) => (index + offset + slides.length) % slides.length);
+    };
 
     return (
-        <section className="relative flex flex-col justify-center overflow-hidden bg-surface pt-20 lg:min-h-[90svh]">
-            {/* Background Grid & Effects */}
-            <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-                {/* Main Background Image */}
-                <div
-                    className="absolute inset-0 bg-cover bg-center opacity-40 scale-105"
-                    style={{ backgroundImage: 'url(/via-publica/zonanoche.jpg)' }}
-                />
-
-                {/* Overlays for Depth */}
-                <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface/80 to-transparent" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_28%,rgba(var(--brand-blue-rgb),0.16)_0%,transparent_60%)]" />
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_25%_35%,black,transparent_70%)]" />
+        <section className="relative overflow-hidden bg-brand-darker pt-20">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[44rem] overflow-hidden">
+                <div className="absolute inset-0 bg-[url('/via-publica/zonanoche.jpg')] bg-cover bg-center opacity-15" />
+                <div className="absolute inset-0 bg-linear-to-b from-transparent to-brand-darker" />
             </div>
 
-            {/* Pantalla digital: ocupa el hueco a la derecha del container en pantallas anchas */}
-            <div
-                className="hidden min-[110rem]:block absolute z-10 top-28 w-[clamp(200px,calc(100vw-1536px-96px),320px)]"
-                style={{ right: "max(1.5rem, calc((100vw - 1536px - clamp(200px, calc(100vw - 1536px - 96px), 320px)) / 2))" }}
-            >
-                <LiveAdScreen activeFormats={activeFormats} href="#mapa" />
-            </div>
-
-            <div className="container relative z-10 px-6 md:px-12 xl:px-24 py-12 lg:py-20">
-                {hasFormats && (
-                    <div className="mb-14 hidden lg:block">
-                        <AvailableFormatsStrip formats={formats} />
-                    </div>
-                )}
-
-                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 xl:gap-12">
+            <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 pt-10 md:px-12 lg:pb-16 lg:pt-16">
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 xl:gap-14">
                     <div className="space-y-6 lg:col-span-5">
                         <h1 className="text-[clamp(2.5rem,10vw,4.5rem)] font-black uppercase leading-[0.95] tracking-[-0.04em] text-white lg:text-[clamp(3.25rem,5vw,5.5rem)]">
                             <span className="block">Tu marca</span>
@@ -186,7 +196,7 @@ export function Hero({ formats = [] }: HeroProps) {
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                             <a
                                 href="#contacto"
-                                className="inline-flex min-h-11 items-center rounded-sm bg-white px-5 text-sm font-bold text-brand-darker hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                                className="inline-flex min-h-11 items-center rounded-md bg-red-700 px-5 text-sm font-bold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
                                 Consultar por una campaña
                             </a>
@@ -200,16 +210,18 @@ export function Hero({ formats = [] }: HeroProps) {
                     </div>
 
                     <div
+                        ref={galleryRef}
                         role="group"
                         aria-label="Galería de cartelería"
                         className="relative w-full max-w-3xl lg:col-span-7 lg:ml-auto"
                     >
-                        {/* Pantalla digital en notebooks. En pantallas anchas va fuera del contenedor. */}
-                        <div className="absolute -right-6 -top-12 z-20 hidden w-[210px] lg:block xl:-right-10 xl:w-[240px] min-[110rem]:hidden">
-                            <LiveAdScreen activeFormats={activeFormats} href="#mapa" showPole={false} />
-                        </div>
-
-                        <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface-raised sm:aspect-video lg:aspect-[4/3]">
+                        <figure
+                            onPointerEnter={(event) => {
+                                if (event.pointerType === "mouse") setIsPhotoHovered(true);
+                            }}
+                            onPointerLeave={() => setIsPhotoHovered(false)}
+                            className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface-raised sm:aspect-video lg:aspect-[4/3]"
+                        >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src={activeSlide.image}
@@ -218,7 +230,7 @@ export function Hero({ formats = [] }: HeroProps) {
                                 className="absolute inset-0 h-full w-full object-cover"
                             />
                             <figcaption
-                                aria-live="polite"
+                                aria-live={isPlaying ? "off" : "polite"}
                                 aria-atomic="true"
                                 className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/95 via-black/75 to-transparent px-5 pb-5 pt-12 sm:px-8 sm:pb-7"
                             >
@@ -231,7 +243,16 @@ export function Hero({ formats = [] }: HeroProps) {
                         <div className="mt-3 flex items-center gap-3">
                             <button
                                 type="button"
-                                onClick={goPrev}
+                                onClick={() => setPlaybackPreference(!isPlaying)}
+                                aria-label={isPlaying ? "Pausar carrusel" : "Reproducir carrusel"}
+                                className="inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/45 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            >
+                                {isPlaying ? <Pause aria-hidden="true" className="size-5" /> : <Play aria-hidden="true" className="size-5" />}
+                            </button>
+                            <button
+                                type="button"
+                                onFocus={pause}
+                                onClick={() => moveBy(-1)}
                                 aria-label="Imagen anterior"
                                 className="inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/45 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                             >
@@ -239,7 +260,8 @@ export function Hero({ formats = [] }: HeroProps) {
                             </button>
                             <button
                                 type="button"
-                                onClick={goNext}
+                                onFocus={pause}
+                                onClick={() => moveBy(1)}
                                 aria-label="Siguiente imagen"
                                 className="inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/45 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                             >
@@ -252,13 +274,14 @@ export function Hero({ formats = [] }: HeroProps) {
                     </div>
                 </div>
 
-                {hasFormats && (
-                    <div className="mt-12 lg:hidden">
-                        <AvailableFormatsStrip formats={formats} />
+                <div className={`mt-10 items-center gap-8 border-t border-white/15 pt-8 lg:grid-cols-[minmax(0,1fr)_14rem] ${hasFormats ? "grid" : "hidden lg:grid"}`}>
+                    {hasFormats && <AvailableFormatsStrip formats={formats} />}
+                    <div className="hidden w-56 lg:col-start-2 lg:row-start-1 lg:block">
+                        <LiveAdScreen activeFormats={activeFormats} href="#mapa" showPole={false} />
                     </div>
-                )}
+                </div>
 
-                <div className="mt-20 hidden border-t border-white/10 pt-10 lg:block">
+                <div className="mt-10 hidden border-t border-white/15 pt-8 lg:block">
                     <TrustedBrands />
                 </div>
             </div>
