@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
     { label: "Así Trabajamos", href: "/asi-trabajamos" },
     { label: "Formatos", href: "/formatos" },
     { label: "Nuestro Equipo", href: "/nuestro-equipo" },
-    { label: "Nuestra Red", href: "/#portfolio" },
+    { label: "Trabajos", href: "/#portfolio" },
     { label: "Ofrece tu espacio", href: "/#ofrece" },
     { label: "Mapa de Cobertura", href: "/#mapa" },
     { label: "Contacto", href: "/#contacto" },

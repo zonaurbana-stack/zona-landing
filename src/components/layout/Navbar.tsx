@@ -13,7 +13,7 @@ const NAV_LINKS = [
     { href: "/asi-trabajamos", label: "Así Trabajamos", prefix: "/asi-trabajamos" },
     { href: "/formatos", label: "Formatos", prefix: "/formatos" },
     { href: "/nuestro-equipo", label: "Nuestro Equipo", prefix: "/nuestro-equipo" },
-    { href: "/#portfolio", label: "Nuestra Red" },
+    { href: "/#portfolio", label: "Trabajos" },
     { href: "/#ofrece", label: "Ofrece tu espacio" },
     { href: "/#mapa", label: "Mapa de Cobertura" },
     { href: "/#contacto", label: "Contacto" },

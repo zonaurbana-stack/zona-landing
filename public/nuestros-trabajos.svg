@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 56" fill="none" stroke="white" stroke-width="10">
+  <defs>
+    <path id="n" d="M6 53V13Q36 6 66 13V53"/>
+    <path id="u" d="M6 3V43Q36 50 66 43V3"/>
+    <path id="e" d="M70 12Q38 6 6 13V43Q38 50 70 44M6 28H62"/>
+    <path id="s" d="M69 12Q38 6 6 13V24L66 32V43Q36 50 3 44"/>
+    <path id="t" d="M0 13Q36 6 72 13M36 10V53"/>
+    <path id="r" d="M6 53V13Q36 6 66 13V24Q55 28 6 28Q57 28 66 37V53"/>
+    <path id="o" d="M6 13Q36 6 66 13V43Q36 50 6 43Z"/>
+    <path id="a" d="M6 53V13Q36 6 66 13V53M-13 28H85"/>
+    <path id="b" d="M6 13Q36 9 69 12V24Q48 28 6 28Q48 28 69 32V44Q36 47 6 43ZM-17 28H6"/>
+    <path id="j" d="M0 42Q32 51 62 43V3"/>
+  </defs>
+  <use href="#n" x="1"/><use href="#u" x="90"/><use href="#e" x="179"/>
+  <use href="#s" x="268"/><use href="#t" x="357"/><use href="#r" x="446"/>
+  <use href="#o" x="535"/><use href="#s" x="624"/>
+  <use href="#t" x="749"/><use href="#r" x="838"/><use href="#a" x="935"/>
+  <use href="#b" x="1040"/><use href="#a" x="1141"/><use href="#j" x="1235"/>
+  <use href="#o" x="1320"/><use href="#s" x="1409"/>
+</svg>
