@@ -3,17 +3,17 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Presentation, Play, Plus, Printer } from "lucide-react";
+import { ArrowUpRight, Minus, Presentation, Play, Plus, Printer } from "lucide-react";
 import { WorksModal } from "@/components/ui/WorksModal";
 import { TrustedBrands } from "@/components/ui/TrustedBrands";
 import { portfolioWorks } from "./portfolioWorks";
 
-const categories = ["Producción", "Vía pública"] as const;
+const categories = ["Vía pública", "Producción"] as const;
 const batchSize = 12;
 
 export function Portfolio() {
-    const [category, setCategory] = useState<keyof typeof portfolioWorks>("Producción");
-    const [limit, setLimit] = useState(batchSize);
+    const [category, setCategory] = useState<keyof typeof portfolioWorks>(categories[0]);
+    const [expanded, setExpanded] = useState(false);
     const [selected, setSelected] = useState<number | null>(null);
     const works = portfolioWorks[category];
 
@@ -40,7 +40,7 @@ export function Portfolio() {
                                 onClick={() => {
                                     if (category === name) return;
                                     setCategory(name);
-                                    setLimit(batchSize);
+                                    setExpanded(false);
                                 }}
                                 className="group flex min-h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-1 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-pressed:bg-white aria-pressed:text-[#202329] sm:px-4 xl:min-h-12 xl:px-5 xl:text-base">
                                 {name === "Producción" ? (
@@ -53,8 +53,8 @@ export function Portfolio() {
                         ))}
                     </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:grid-flow-dense lg:auto-rows-[min(15vw,320px)]">
-                    {works.slice(0, limit).map((work, index) => {
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 lg:grid-flow-dense lg:auto-rows-[min(12.5vw,265px)]">
+                    {(expanded ? works : works.slice(0, batchSize)).map((work, index) => {
                         const slot = index % 12;
                         const mobileWide = index % 3 === 0;
                         const shortBatch = works.length - (index - slot) === 6;
@@ -63,8 +63,8 @@ export function Portfolio() {
                         return (
                             <button key={work.src} onClick={() => setSelected(index)}
                                 aria-label={`${work.video ? "Reproducir" : "Ampliar"} ${work.caption}`}
-                                className={`group relative cursor-zoom-in overflow-hidden rounded-lg bg-black/20 focus-visible:outline-2 focus-visible:outline-white
-                                    aspect-[3/2] lg:aspect-auto
+                                className={`group relative cursor-zoom-in overflow-hidden bg-black/20 focus-visible:outline-2 focus-visible:outline-white
+                                    aspect-video lg:aspect-auto
                                     ${mobileWide ? "col-span-2" : ""}
                                     ${index % 6 === 0 ? "sm:col-span-2 sm:row-span-2 sm:aspect-auto" : "sm:col-span-1"}
                                     ${desktopWide ? "lg:col-span-2" : "lg:col-span-1"}
@@ -78,10 +78,17 @@ export function Portfolio() {
                         );
                     })}
                 </div>
-                {limit < works.length && (
-                    <button onClick={() => setLimit(limit + batchSize)}
+                {works.length > batchSize && (
+                    <button aria-expanded={expanded}
+                        onClick={({ currentTarget }) => {
+                            setExpanded(!expanded);
+                            if (expanded) {
+                                requestAnimationFrame(() => currentTarget.scrollIntoView({ block: "center", behavior: "instant" }));
+                            }
+                        }}
                         className="mx-auto mt-8 flex cursor-pointer items-center gap-3 rounded-full border border-white/40 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">
-                        <Plus size={18} /> Ver más trabajos
+                        {expanded ? <Minus size={18} /> : <Plus size={18} />}
+                        {expanded ? "Ver menos" : "Ver más trabajos"}
                     </button>
                 )}
             </div>
