@@ -18,10 +18,13 @@ export function Portfolio() {
     const works = portfolioWorks[category];
 
     return (
-        <section id="portfolio" className="relative scroll-mt-24 overflow-hidden bg-surface py-12 sm:py-16">
+        <section id="portfolio" className="relative scroll-mt-24 overflow-hidden bg-surface pt-8 pb-12 sm:pb-16">
             <div className="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 mb-10">
                 <TrustedBrands />
             </div>
+            <p className="mb-8 px-4 text-center font-display text-xl font-bold italic leading-tight tracking-tight text-balance text-white/65 sm:text-2xl lg:text-3xl">
+                Más de 15 años haciendo que <span className="whitespace-nowrap font-black text-white/90">te vean bien.</span>
+            </p>
             <div className="px-2 sm:px-4 lg:px-6">
                 <div className="mb-6 flex flex-col items-center justify-between gap-5 lg:flex-row">
                     <h2 className="w-full max-w-[40rem] rounded-md bg-[#cf1924] p-1 shadow-[0_3px_0_#82121a,0_6px_12px_#0003] lg:w-[43vw]">
