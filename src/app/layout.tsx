@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google"; // Import standard fonts
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
-const inter = Inter({
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
 });
 
-const outfit = Outfit({
+const outfit = localFont({
   variable: "--font-outfit",
-  subsets: ["latin"],
+  src: "./fonts/outfit.woff2",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {

@@ -1,4 +1,4 @@
-import { Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
@@ -6,15 +6,20 @@ import { getBillboardFormats } from "@/lib/formats";
 import { FormatsShowcase, type FormatShowcaseItem } from "./FormatsShowcase";
 import styles from "./formatos.module.css";
 
-const signageDisplay = Barlow_Condensed({
-    subsets: ["latin"],
-    weight: ["600", "700", "800", "900"],
+const signageDisplay = localFont({
+    src: [
+        { path: "../fonts/barlow-condensed-600.woff2", weight: "600" },
+        { path: "../fonts/barlow-condensed-700.woff2", weight: "700" },
+        { path: "../fonts/barlow-condensed-800.woff2", weight: "800" },
+        { path: "../fonts/barlow-condensed-900.woff2", weight: "900" },
+    ],
     variable: "--font-signage",
 });
 
-const signageMono = JetBrains_Mono({
-    subsets: ["latin"],
-    weight: ["500", "700"],
+const signageMono = localFont({
+    src: "../fonts/jetbrains-mono.woff2",
+    weight: "500 700",
+    adjustFontFallback: false,
     variable: "--font-signage-mono",
 });
 
