@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Minus, Presentation, Play, Plus, Printer } from "lucide-react";
 import { WorksModal } from "@/components/ui/WorksModal";
@@ -16,6 +16,38 @@ export function Portfolio() {
     const [expanded, setExpanded] = useState(false);
     const [selected, setSelected] = useState<number | null>(null);
     const works = portfolioWorks[category];
+    const gridRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const grid = gridRef.current;
+        if (!grid || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        // Observe only the initial batch so filters and “Ver más” stay immediate.
+        const observer = new IntersectionObserver(entries => {
+            let order = 0;
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                observer.unobserve(entry.target);
+                const { left, width, bottom } = entry.boundingClientRect;
+                if (bottom <= 0 || entry.target.matches(":focus-visible")) continue;
+
+                const offset = left + width / 2 - window.innerWidth / 2;
+                const direction = Math.abs(offset) < 12 ? (order % 2 ? 1 : -1) : Math.sign(offset);
+                const distance = Math.min(window.innerWidth * 0.16, 160);
+                entry.target.animate([
+                    { opacity: 0, transform: `translateX(${direction * distance}px)` },
+                    { opacity: 1, transform: "translateX(0)" },
+                ], {
+                    duration: 850,
+                    delay: Math.min(order++ * 60, 240),
+                    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                    fill: "backwards",
+                });
+            }
+        });
+        for (const tile of Array.from(grid.children)) observer.observe(tile);
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <section id="portfolio" className="relative scroll-mt-24 overflow-hidden bg-surface pt-8 pb-12 sm:pb-16">
@@ -53,7 +85,7 @@ export function Portfolio() {
                         ))}
                     </div>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 lg:grid-flow-dense lg:auto-rows-[min(12.5vw,265px)]">
+                <div ref={gridRef} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 lg:grid-flow-dense lg:auto-rows-[min(12.5vw,265px)]">
                     {(expanded ? works : works.slice(0, batchSize)).map((work, index) => {
                         const slot = index % 12;
                         const mobileWide = index % 3 === 0;
