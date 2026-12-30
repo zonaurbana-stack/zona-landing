@@ -143,16 +143,14 @@ export function Hero({ formats = [] }: HeroProps) {
     );
     const [currentIndex, setCurrentIndex] = useState(0);
     const [playbackPreference, setPlaybackPreference] = useState<boolean | null>(null);
-    const [isPhotoHovered, setIsPhotoHovered] = useState(false);
     const isPlaying = playbackPreference ?? !reduceMotion;
 
     const activeSlide = slides[currentIndex % slides.length];
     const hasFormats = formats && formats.length > 0;
     const activeFormats = formats.reduce((sum, f) => sum + f.count, 0);
 
-    const shouldAutoAdvance = isHeroInView && isPlaying && !isPhotoHovered;
+    const shouldAutoAdvance = isHeroInView && isPlaying;
 
-    // Auto-avance pausado cuando el usuario sale del Hero o pasa el cursor sobre el carrusel
     useEffect(() => {
         if (!shouldAutoAdvance) return;
         const timer = setInterval(() => {
@@ -262,10 +260,6 @@ export function Hero({ formats = [] }: HeroProps) {
                             initial={{ opacity: 0, scale: 0.97 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            onPointerEnter={(event) => {
-                                if (event.pointerType === "mouse") setIsPhotoHovered(true);
-                            }}
-                            onPointerLeave={() => setIsPhotoHovered(false)}
                             role="group"
                             aria-label="Galería de cartelería"
                             className="group/carousel relative w-full aspect-video lg:aspect-[4/3] max-w-3xl ml-auto"
