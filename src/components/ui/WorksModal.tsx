@@ -55,16 +55,15 @@ export function WorksModal({ title, works, initialIndex, onClose }: WorksModalPr
                         touch.current = null;
                     }}>
                     {work.video ? (
-                        <video key={work.video} src={work.video} poster={work.src} aria-label={work.caption}
+                        <video key={work.video} src={work.video} poster={work.src} aria-label={`${title} ${index + 1}`}
                             controls playsInline autoPlay muted className="h-full w-full object-contain" />
                     ) : (
                         <Image key={work.src} fill unoptimized loading="eager" src={work.src}
-                            alt={work.caption} className="object-contain" />
+                            alt={`${title} ${index + 1}`} className="object-contain" />
                     )}
                 </div>
                 <div className="flex items-center justify-between gap-3">
                     <button className={control} aria-label="Trabajo anterior" onClick={() => move(-1)}><ChevronLeft /></button>
-                    <p aria-live="polite" className="text-center text-sm sm:text-base">{work.caption}</p>
                     <button className={control} aria-label="Trabajo siguiente" onClick={() => move(1)}><ChevronRight /></button>
                 </div>
             </div>

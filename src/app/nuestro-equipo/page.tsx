@@ -72,7 +72,7 @@ export default function NuestroEquipoPage() {
                             <div className="lg:col-span-5">
                                 <div className="relative aspect-[9/16] max-w-[360px] mx-auto rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-surface-sunken">
                                     <Image
-                                        src="/equipo/equipo-6.jpeg"
+                                        src="/equipo/equipo-6.webp"
                                         alt="Equipo de Zona Urbana trabajando en el taller"
                                         fill
                                         priority

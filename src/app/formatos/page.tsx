@@ -36,7 +36,7 @@ interface FormatVisualConfig {
 
 const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
     refugio: {
-        photo: "/via-publica/refuj2.jpg",
+        photo: "/via-publica/refuj2.webp",
         alt: "Refugio publicitario iluminado en Canning",
         tag: "MOBILIARIO URBANO",
         description:
@@ -45,7 +45,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Avenidas, paradas y centros comerciales",
     },
     cartelera_simple: {
-        photo: "/via-publica/carteleria-mostaza.jpeg",
+        photo: "/via-publica/carteleria-mostaza.webp",
         alt: "Cartel de Auto Mostaza con iluminación frontal",
         tag: "FRONTLIGHT VIAL",
         description:
@@ -54,7 +54,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Accesos, avenidas y esquinas clave",
     },
     pantalla_trasnluminada: {
-        photo: "/via-publica/pantalla-transluminada-v2.jpeg",
+        photo: "/via-publica/pantalla-transluminada-v2.webp",
         alt: "Pantalla transluminada con publicidad de McDonald’s junto a la ruta provincial 58",
         tag: "BACKLIGHT 24H",
         description:
@@ -63,7 +63,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Rutas provinciales y corredores rápidos",
     },
     pantalla_transluminada: {
-        photo: "/via-publica/pantalla-transluminada-v2.jpeg",
+        photo: "/via-publica/pantalla-transluminada-v2.webp",
         alt: "Pantalla transluminada con publicidad de McDonald’s junto a la ruta provincial 58",
         tag: "BACKLIGHT 24H",
         description:
@@ -72,7 +72,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Rutas provinciales y corredores rápidos",
     },
     columna: {
-        photo: "/via-publica/columna.jpeg",
+        photo: "/via-publica/columna.webp",
         alt: "Columna publicitaria de McDonald’s en el cantero central frente a Coto",
         tag: "GRAN VISIBILIDAD",
         description:
@@ -81,7 +81,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Canteros centrales y accesos principales",
     },
     terraza: {
-        photo: "/via-publica/terraza-amar-azul.jpeg",
+        photo: "/via-publica/terraza-amar-azul.webp",
         alt: "Cartel de Amar Azul y Damas Gratis en la terraza de un supermercado",
         tag: "GRAN FORMATO",
         description:
@@ -90,7 +90,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Terrazas en cruces y arterias comerciales",
     },
     medianera: {
-        photo: "/via-publica/medianera.jpeg",
+        photo: "/via-publica/medianera.webp",
         alt: "Publicidad en la medianera de un edificio sobre una avenida comercial",
         tag: "IMPACTO ARQUITECTÓNICO",
         description:
@@ -99,7 +99,7 @@ const FORMAT_VISUALS: Record<string, FormatVisualConfig> = {
         placement: "Edificios sobre avenidas comerciales",
     },
     pantalla_led: {
-        photo: "/via-publica/pantalla-led-ypf-v2.jpeg",
+        photo: "/via-publica/pantalla-led-ypf-v2.webp",
         alt: "Pantalla LED sobre un local con una campaña de YPF y la selección argentina",
         tag: "DIGITAL LED FULL HD",
         description:

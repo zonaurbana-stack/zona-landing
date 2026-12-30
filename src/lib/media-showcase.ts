@@ -64,7 +64,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "duty-1",
                 type: "photo",
-                src: "/duty/duty-1.jpeg",
+                src: "/duty/duty-1.webp",
                 title: "Duty Posadas — Descarga & Logística",
                 category: "Duty Posadas",
                 location: "Posadas, Misiones",
@@ -73,7 +73,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "duty-7",
                 type: "photo",
-                src: "/duty/duty-7.jpeg",
+                src: "/duty/duty-7.webp",
                 title: "Duty Posadas — Cartel Iluminado de Noche",
                 category: "Duty Posadas",
                 location: "Posadas, Misiones",
@@ -82,7 +82,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "duty-3",
                 type: "photo",
-                src: "/duty/duty-3.jpeg",
+                src: "/duty/duty-3.webp",
                 title: "Duty Posadas — Montaje en Altura",
                 category: "Duty Posadas",
                 location: "Posadas, Misiones",
@@ -100,7 +100,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "duty-5",
                 type: "photo",
-                src: "/duty/duty-5.jpeg",
+                src: "/duty/duty-5.webp",
                 title: "Duty Posadas — Vista Amplia de Obra",
                 category: "Duty Posadas",
                 location: "Posadas, Misiones",
@@ -118,7 +118,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "duty-8",
                 type: "photo",
-                src: "/duty/duty-8.jpeg",
+                src: "/duty/duty-8.webp",
                 title: "Duty Posadas — Instalación del Isotipo",
                 category: "Duty Posadas",
                 location: "Posadas, Misiones",
@@ -128,7 +128,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
                 id: "duty-vid-1",
                 type: "video",
                 src: "https://youtube.com/shorts/wIwdczNGk0I?feature=share",
-                poster: "/duty/duty-7.jpeg",
+                poster: "/duty/duty-7.webp",
                 orientation: "vertical",
                 title: "Duty Posadas — Recorrido de Obra",
                 category: "Video · Duty Posadas",
@@ -148,7 +148,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "aero-1",
                 type: "photo",
-                src: "/aeropuerto/aero-1.jpeg",
+                src: "/aeropuerto/aero-1.webp",
                 title: "Aeropuerto — Vista Principal",
                 category: "Aeropuerto",
                 location: "Aeropuerto Internacional",
@@ -157,7 +157,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "aero-2",
                 type: "photo",
-                src: "/aeropuerto/aero-2.jpeg",
+                src: "/aeropuerto/aero-2.webp",
                 title: "Aeropuerto — Señalética & Gráfica",
                 category: "Aeropuerto",
                 location: "Aeropuerto Internacional",
@@ -166,7 +166,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "aero-3",
                 type: "photo",
-                src: "/aeropuerto/aero-3.jpeg",
+                src: "/aeropuerto/aero-3.webp",
                 title: "Aeropuerto — Detalle de Montaje",
                 category: "Aeropuerto",
                 location: "Aeropuerto Internacional",
@@ -175,7 +175,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
             {
                 id: "aero-4",
                 type: "photo",
-                src: "/aeropuerto/aero-4.jpeg",
+                src: "/aeropuerto/aero-4.webp",
                 title: "Aeropuerto — Obra Terminada",
                 category: "Aeropuerto",
                 location: "Aeropuerto Internacional",
@@ -194,7 +194,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
                 id: "aero-vid-1",
                 type: "video",
                 src: "https://youtube.com/shorts/DjOG8Cyfwcs?feature=share",
-                poster: "/aeropuerto/aero-1.jpeg",
+                poster: "/aeropuerto/aero-1.webp",
                 orientation: "vertical",
                 title: "Aeropuerto — Operativo de Montaje",
                 category: "Video · Aeropuerto",
@@ -271,7 +271,7 @@ export const PREMIUM_WORKS_MEDIA: MediaShowcaseItem[] = [
     {
         id: "prem-1",
         type: "photo",
-        src: "/via-publica/pantalla-led-ypf-v2.jpeg",
+        src: "/via-publica/pantalla-led-ypf-v2.webp",
         title: "Pantalla LED de Alto Impacto",
         category: "Digital & LED",
         location: "Corredor YPF / Acceso Principal",
@@ -281,7 +281,7 @@ export const PREMIUM_WORKS_MEDIA: MediaShowcaseItem[] = [
     {
         id: "prem-2",
         type: "photo",
-        src: "/via-publica/pantalla-transluminada-v2.jpeg",
+        src: "/via-publica/pantalla-transluminada-v2.webp",
         title: "Pantalla Transluminada McDonald’s",
         category: "Backlight 24H",
         location: "Ruta Provincial 58",
@@ -291,7 +291,7 @@ export const PREMIUM_WORKS_MEDIA: MediaShowcaseItem[] = [
     {
         id: "prem-3",
         type: "photo",
-        src: "/via-publica/terraza-amar-azul.jpeg",
+        src: "/via-publica/terraza-amar-azul.webp",
         title: "Terraza Gran Formato",
         category: "Gran Escala",
         location: "Cruce Comercial Estratégico",
@@ -397,7 +397,7 @@ export const TEAM_MEDIA: MediaShowcaseItem[] = [
     {
         id: "team-1",
         type: "photo",
-        src: "/equipo/equipo-1.jpeg",
+        src: "/equipo/equipo-1.webp",
         title: "Equipo Técnico Zona Urbana",
         category: "Nuestro Equipo",
         location: "Ezeiza & Territorio",
@@ -407,7 +407,7 @@ export const TEAM_MEDIA: MediaShowcaseItem[] = [
     {
         id: "team-2",
         type: "photo",
-        src: "/equipo/equipo-2.jpeg",
+        src: "/equipo/equipo-2.webp",
         title: "Trabajo en Taller & Producción",
         category: "Taller Propio",
         location: "Trieste 110, Ezeiza",
@@ -437,7 +437,7 @@ export const TEAM_MEDIA: MediaShowcaseItem[] = [
     {
         id: "team-5",
         type: "photo",
-        src: "/equipo/equipo-5.jpeg",
+        src: "/equipo/equipo-5.webp",
         title: "Montaje en Obra",
         category: "Equipo en Campo",
         location: "Proyecto Comercial",
@@ -447,7 +447,7 @@ export const TEAM_MEDIA: MediaShowcaseItem[] = [
     {
         id: "team-6",
         type: "photo",
-        src: "/equipo/equipo-6.jpeg",
+        src: "/equipo/equipo-6.webp",
         title: "Compromiso en Cada Proyecto",
         category: "Nuestro Equipo",
         location: "Zona Urbana",
@@ -459,7 +459,7 @@ export const TEAM_MEDIA: MediaShowcaseItem[] = [
         id: "team-vid-1",
         type: "video",
         src: "https://youtube.com/shorts/REEMPLAZAR_ID_3",
-        poster: "/equipo/equipo-2.jpeg",
+        poster: "/equipo/equipo-2.webp",
         orientation: "vertical",
         title: "Un Día en Nuestro Taller",
         category: "Video · Backstage Taller",
@@ -472,7 +472,7 @@ export const TEAM_MEDIA: MediaShowcaseItem[] = [
         id: "team-vid-2",
         type: "video",
         src: "https://youtube.com/shorts/REEMPLAZAR_ID_4",
-        poster: "/equipo/equipo-1.jpeg",
+        poster: "/equipo/equipo-1.webp",
         orientation: "vertical",
         title: "Equipo Técnico en Obra",
         category: "Video · Instalaciones",

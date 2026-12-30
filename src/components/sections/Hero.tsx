@@ -20,7 +20,7 @@ function subscribeToReducedMotion(onChange: () => void) {
 
 const slides = [
     {
-        image: "/via-publica/mono1.jpeg",
+        image: "/portada/mono1.jpeg",
         title: "Acceso Canning",
         location: "Ezeiza - Canning",
         format: "Frente de Ruta",
@@ -28,7 +28,7 @@ const slides = [
         tag: "DISPONIBLE"
     },
     {
-        image: "/via-publica/zona.jpg",
+        image: "/portada/zona.webp",
         title: "Zona Sur Hub",
         location: "Avenida San Martin",
         format: "Monoposte 10x5m",
@@ -37,7 +37,7 @@ const slides = [
     },
 
     {
-        image: "/via-publica/refuj2.jpg",
+        image: "/portada/refuj2.webp",
         title: "Refugio Zona Urbana",
         location: "Canning",
         format: "Refugio Iluminado",
@@ -45,7 +45,7 @@ const slides = [
         tag: "DISPONIBLE"
     },
     {
-        image: "/via-publica/automostaza.jpg",
+        image: "/portada/automostaza.webp",
         title: "Auto Mostaza",
         location: "Castex y Terrarosa",
         format: "Monoposte Gran Formato",
@@ -53,7 +53,7 @@ const slides = [
         tag: "PREMIUM"
     },
     {
-        image: "/via-publica/amarazul.jpg",
+        image: "/portada/amarazul.webp",
         title: "Amar Azul & Damas Gratis",
         location: "Espora y Mitre, Adrogué",
         format: "Cartelería + Pantalla LED",
@@ -61,7 +61,7 @@ const slides = [
         tag: "DISPONIBLE"
     },
     {
-        image: "/via-publica/cartepubli.jpeg",
+        image: "/portada/cartepubli.jpeg",
         title: "Cartel Vía Pública",
         location: "Principales Accesos",
         format: "Extra",
@@ -70,7 +70,7 @@ const slides = [
     },
 
     {
-        image: "/via-publica/portada.jpeg",
+        image: "/portada/portada.webp",
         title: "Stand ICBC",
         location: "Mantenimiento Integral",
         format: "Cartelería LED Indoor",
@@ -80,7 +80,7 @@ const slides = [
 
 
     {
-        image: "/via-publica/mac3.jpeg",
+        image: "/portada/mac3.webp",
         title: "Zona Comercial",
         location: "Ezeiza",
         format: "Skyscraper 25x15m",
@@ -90,7 +90,7 @@ const slides = [
 
 
     {
-        image: "/via-publica/pantalla.jpg",
+        image: "/portada/pantalla.webp",
         title: "Impacto Nocturno",
         location: "Principales Accesos",
         format: "Iluminación LED Front",
@@ -100,7 +100,7 @@ const slides = [
 
 
     {
-        image: "/via-publica/po1.jpeg",
+        image: "/portada/po1.webp",
         title: "Sector Cowork",
         location: "Stand ICBC",
         format: "Cajeros Automáticos",
@@ -109,7 +109,7 @@ const slides = [
     },
 
     {
-        image: "/via-publica/trocha.jpeg",
+        image: "/portada/trocha.webp",
         title: "Paseo La Trocha",
         location: "Acceso Principal",
         format: "Letras Corpóreas",
@@ -117,7 +117,7 @@ const slides = [
         tag: "DISPONIBLE"
     },
     {
-        image: "/via-publica/trocha2.jpeg",
+        image: "/portada/trocha2.webp",
         title: "Producción e Instalación",
         location: "Paseo La Trocha",
         format: "Letras Corpóreas",
@@ -176,7 +176,7 @@ export function Hero({ formats = [] }: HeroProps) {
                 {/* Main Background Image */}
                 <div
                     className="absolute inset-0 bg-cover bg-center opacity-40 scale-105"
-                    style={{ backgroundImage: 'url(/via-publica/zonanoche.jpg)' }}
+                    style={{ backgroundImage: 'url(/portada/zonanoche.webp)' }}
                 />
 
                 {/* Overlays for Depth */}

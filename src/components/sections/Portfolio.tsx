@@ -62,7 +62,7 @@ export function Portfolio() {
                         const desktopWide = shortBatch ? slot === 0 || slot === 5 : featured || slot >= 10;
                         return (
                             <button key={work.src} onClick={() => setSelected(index)}
-                                aria-label={`${work.video ? "Reproducir" : "Ampliar"} ${work.caption}`}
+                                aria-label={`${work.video ? "Reproducir" : "Ampliar"} ${category} ${index + 1}`}
                                 className={`group relative cursor-zoom-in overflow-hidden bg-black/20 focus-visible:outline-2 focus-visible:outline-white
                                     aspect-video lg:aspect-auto
                                     ${mobileWide ? "col-span-2" : ""}
@@ -70,7 +70,7 @@ export function Portfolio() {
                                     ${desktopWide ? "lg:col-span-2" : "lg:col-span-1"}
                                     ${featured && slot === 5 ? "lg:col-start-3" : ""}
                                     ${featured ? "lg:row-span-2" : "lg:row-span-1"}`}>
-                                <Image fill src={work.src} alt={work.caption}
+                                <Image fill src={work.src} alt={`${category} ${index + 1}`}
                                     sizes={`(min-width: 1024px) ${desktopWide ? 50 : 25}vw, (min-width: 640px) ${index % 6 === 0 ? 66 : 33}vw, ${mobileWide ? 100 : 50}vw`}
                                     className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                                 {work.video && <Play className="absolute inset-0 m-auto size-14 rounded-full bg-black/60 p-4 text-white" />}

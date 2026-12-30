@@ -30,7 +30,7 @@ export function LiveAdScreen({ activeFormats, href, showPole = true }: LiveAdScr
         const list: AdSpot[] = [
             { kind: "photo", image: "/via-publica/mono1.jpeg", kicker: "¿Lo viste?", headline: "Así funciona la vía pública." },
             { kind: "brand", kicker: "Espacio disponible", headline: ["Tu marca", "acá."] },
-            { kind: "photo", image: "/via-publica/pantalla.jpg", kicker: "Día y noche", headline: "Tu marca, las 24 horas." },
+            { kind: "photo", image: "/via-publica/pantalla.webp", kicker: "Día y noche", headline: "Tu marca, las 24 horas." },
         ];
         if (activeFormats > 0) {
             list.splice(2, 0, { kind: "stat", value: activeFormats, label: "Formatos activos" });
