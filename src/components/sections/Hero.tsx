@@ -306,7 +306,7 @@ export function Hero({ formats = [] }: HeroProps) {
                                             <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-1">
                                                 {activeSlide.title}
                                             </h3>
-                                            <p className="text-xs sm:text-sm text-white/60 font-medium uppercase tracking-widest">
+                                            <p className="mr-8 sm:mr-32 text-xs sm:text-sm text-white/60 font-medium uppercase tracking-widest">
                                                 {activeSlide.location}
                                             </p>
                                         </div>
@@ -317,12 +317,12 @@ export function Hero({ formats = [] }: HeroProps) {
                                     type="button"
                                     onClick={() => setPlaybackPreference(!isPlaying)}
                                     aria-label={isPlaying ? "Pausar carrusel" : "Reproducir carrusel"}
-                                    className="absolute left-3 top-3 z-10 inline-grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/65 text-white hover:bg-black/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                    className={`absolute bottom-3 right-2 z-10 grid size-11 cursor-pointer place-items-center text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-white motion-safe:transition-opacity sm:bottom-[13px] sm:right-3 ${isPlaying ? "[@media(hover:hover)]:opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100" : ""}`}
                                 >
                                     {isPlaying ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
                                 </button>
 
-                                <div aria-hidden="true" className="absolute bottom-8 right-8 z-10 hidden items-center gap-1.5 sm:flex">
+                                <div aria-hidden="true" className="absolute bottom-8 right-14 z-10 hidden items-center gap-1.5 sm:flex">
                                     {slides.map((_, i) => (
                                         <span
                                             key={i}
