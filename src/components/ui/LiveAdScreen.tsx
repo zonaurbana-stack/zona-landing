@@ -17,13 +17,15 @@ const GLOW: Record<AdSpot["kind"], string> = {
 interface LiveAdScreenProps {
     activeFormats: number;
     href: string;
-    video?: { src: string; poster: string };
+    video?: { src: string; poster: string; endCard: string };
 }
 
 export function LiveAdScreen({ activeFormats, href, video }: LiveAdScreenProps) {
     const reduceMotion = useReducedMotion();
     const containerRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
+    const [showEndCard, setShowEndCard] = useState(false);
+    const [ended, setEnded] = useState(false);
     const attemptedAutoplay = useRef(false);
     // IntersectionObserver devuelve false si está fuera de viewport o si un padre tiene display:none
     const isVisible = useInView(containerRef, { amount: 0.1 });
@@ -82,6 +84,17 @@ export function LiveAdScreen({ activeFormats, href, video }: LiveAdScreenProps) 
             {/* Pantalla */}
             <div className="relative rounded-xl p-[3px] bg-gradient-to-b from-white/25 via-white/10 to-white/5 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
                 <div className={`@container relative overflow-hidden rounded-[9px] bg-black ${video ? "aspect-[9/16]" : "aspect-video"}`}>
+                    {video && (
+                        <button
+                            type="button"
+                            hidden={!ended && !showEndCard}
+                            disabled={!ended}
+                            aria-label="Volver a reproducir el video de Zona Urbana"
+                            className="absolute inset-0 z-10 enabled:cursor-pointer disabled:pointer-events-none bg-black bg-contain bg-center bg-no-repeat"
+                            style={{ backgroundImage: `url(${video.endCard})` }}
+                            onClick={() => videoRef.current?.play().catch(() => setEnded(false))}
+                        />
+                    )}
                     {video ? (
                         <video
                             ref={videoRef}
@@ -93,7 +106,16 @@ export function LiveAdScreen({ activeFormats, href, video }: LiveAdScreenProps) 
                             }}
                             className="block h-full w-full object-contain"
                             aria-label="Video de Zona Urbana"
-                            controls
+                            controls={!ended}
+                            onEnded={() => setEnded(true)}
+                            onPlay={() => {
+                                setEnded(false);
+                                setShowEndCard(false);
+                            }}
+                            onTimeUpdate={({ currentTarget }) => {
+                                // Cubrir el fundido a negro sin interrumpir el audio.
+                                setShowEndCard(currentTarget.duration - currentTarget.currentTime <= 0.75);
+                            }}
                             playsInline
                             muted
                             preload="none"

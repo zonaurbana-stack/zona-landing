@@ -9,7 +9,7 @@ import { AvailableFormatsStrip } from "@/components/ui/AvailableFormatsStrip";
 import { LiveAdScreen } from "@/components/ui/LiveAdScreen";
 
 const SLIDE_DURATION_MS = 5000;
-const HERO_VIDEO = { src: "/videos/portada.mp4", poster: "/videos/portada.webp" };
+const HERO_VIDEO = { src: "/videos/portada.mp4", poster: "/videos/portada.webp", endCard: "/videos/portada-final.webp" };
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
