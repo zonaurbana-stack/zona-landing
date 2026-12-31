@@ -4,8 +4,8 @@ export type LatLng = [number, number];
 
 export interface CoveragePoint {
     id: number;
-    locality: string;
-    street: string;
+    locality: string | null;
+    street: string | null;
     pos: LatLng;
 }
 
@@ -13,7 +13,7 @@ export interface CoveragePoint {
 export const COVERAGE_RADIUS_M = 800;
 
 interface GeoFeature {
-    properties: { locality: string; street: string };
+    properties: { locality: string | null; street: string | null };
     geometry: { type: string; coordinates: number[] };
 }
 
@@ -28,13 +28,13 @@ export const coveragePoints: CoveragePoint[] = (raw.features as GeoFeature[])
     }));
 
 export function countLocalities(points: CoveragePoint[]) {
-    return new Set(points.map((p) => p.locality)).size;
+    return new Set(points.map((p) => p.locality?.trim()).filter(Boolean)).size;
 }
 
 interface RawLocation {
     id: number;
-    locality: string;
-    street: string;
+    locality: string | null;
+    street: string | null;
     latitude: string;
     longitude: string;
 }
@@ -72,9 +72,9 @@ export function coverageLabels(points: CoveragePoint[]): string[] {
     const routes = new Set<string>();
 
     for (const p of points) {
-        const name = p.locality.replace(/^Partido de /, "").replace(" Internacional", "");
-        counts.set(name, (counts.get(name) ?? 0) + 1);
-        for (const m of p.street.matchAll(ROUTE_RE)) routes.add(`Ruta ${m[1]}`);
+        const name = p.locality?.replace(/^Partido de /, "").replace(" Internacional", "").trim();
+        if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
+        for (const m of (p.street ?? "").matchAll(ROUTE_RE)) routes.add(`Ruta ${m[1]}`);
     }
 
     const localities = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name);

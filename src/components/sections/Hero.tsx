@@ -9,6 +9,7 @@ import { AvailableFormatsStrip } from "@/components/ui/AvailableFormatsStrip";
 import { LiveAdScreen } from "@/components/ui/LiveAdScreen";
 
 const SLIDE_DURATION_MS = 5000;
+const HERO_VIDEO = { src: "/videos/portada.mp4", poster: "/videos/portada.webp" };
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -183,14 +184,6 @@ export function Hero({ formats = [] }: HeroProps) {
                 <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_25%_35%,black,transparent_70%)]" />
             </div>
 
-            {/* Pantalla digital: ocupa el hueco a la derecha del container en pantallas anchas */}
-            <div
-                className="hidden min-[110rem]:block absolute z-10 top-28 w-[clamp(200px,calc(100vw-1536px-96px),320px)]"
-                style={{ right: "max(1.5rem, calc((100vw - 1536px - clamp(200px, calc(100vw - 1536px - 96px), 320px)) / 2))" }}
-            >
-                <LiveAdScreen activeFormats={activeFormats} href="#mapa" />
-            </div>
-
             <div className="container relative z-10 px-6 md:px-12 xl:px-24 py-12 lg:py-20">
                 {/* TOP (desktop): AVAILABLE FORMATS LIVE — en celular va debajo del carrusel */}
                 {hasFormats && (
@@ -268,10 +261,9 @@ export function Hero({ formats = [] }: HeroProps) {
                             <div className="absolute -inset-4 border border-white/5 rounded-[2rem] pointer-events-none transition-colors duration-500 group-hover/carousel:border-white/10" />
                             <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-brand-blue/25 via-transparent to-white/10 opacity-60 pointer-events-none" />
 
-                            {/* Pantalla digital en notebooks: flota sobre la esquina del carrusel.
-                                En pantallas anchas va arriba a la derecha, fuera del container. */}
-                            <div className="hidden lg:block min-[110rem]:hidden absolute z-20 -top-12 -right-6 xl:-right-10 w-[210px] xl:w-[240px]">
-                                <LiveAdScreen activeFormats={activeFormats} href="#mapa" showPole={false} />
+                            {/* Pantalla digital junto al carrusel en monitores anchos. */}
+                            <div className="absolute -top-12 -right-6 z-20 hidden w-26 origin-top-right scale-110 lg:block xl:-right-10 xl:w-[114px] min-[110rem]:top-0 min-[110rem]:right-auto min-[110rem]:left-[calc(100%+2.5rem)] min-[110rem]:w-[126px]">
+                                <LiveAdScreen activeFormats={activeFormats} href="#mapa" video={HERO_VIDEO} />
                             </div>
 
                             <div className="relative w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-surface-raised shadow-2xl">

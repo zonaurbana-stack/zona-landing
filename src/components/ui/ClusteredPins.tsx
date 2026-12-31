@@ -39,7 +39,7 @@ export function ClusteredPins({ points }: { points: CoveragePoint[] }) {
         for (const p of points) {
             L.marker(p.pos, { icon: pinIcon })
                 .bindPopup(
-                    `<div class="p-1"><h3 class="font-bold text-black">${escapeHtml(p.street || "Sin dirección")}</h3><p class="text-sm text-neutral-600">${escapeHtml(p.locality)}</p></div>`,
+                    `<div class="p-1"><h3 class="font-bold text-black">${escapeHtml(p.street?.trim() || "Sin dirección")}</h3><p class="text-sm text-neutral-600">${escapeHtml(p.locality?.trim() || "Localidad sin especificar")}</p></div>`,
                     { className: "premium-popup" }
                 )
                 .addTo(group);
